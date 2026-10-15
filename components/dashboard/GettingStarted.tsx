@@ -38,7 +38,7 @@ const ChecklistItem = ({
         <>
             <div
                 className={cn(
-                    "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border text-caption font-inter-bold",
+                    "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border text-caption font-poppins-bold",
                     row.done
                         ? "border-foreground text-foreground"
                         : "border-foreground-third text-foreground-third",
@@ -96,7 +96,7 @@ const GettingStarted = ({
         <div className={cn(PANEL_CLASS, width)}>
             {presentation === "page" ? (
                 <div className="flex flex-col gap-1">
-                    <p className="text-heading font-inter-bold">
+                    <p className="text-heading font-poppins-bold">
                         Getting started
                     </p>
                     <p className="text-foreground-third">
@@ -104,7 +104,7 @@ const GettingStarted = ({
                     </p>
                 </div>
             ) : (
-                <p className="text-caption font-inter-regular">
+                <p className="text-caption font-poppins-regular">
                     Getting started
                 </p>
             )}

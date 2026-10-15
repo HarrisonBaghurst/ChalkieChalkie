@@ -29,32 +29,32 @@ const Typography = () => (
                 <TypeSpecimen
                     className="text-display"
                     sample="Your teaching & learning tool"
-                    usage="Hero and page titles. One per page, at most. InterBold, 40px → 64px."
+                    usage="Hero and page titles. One per page, at most. Poppins Bold, 40px → 64px."
                 />
                 <TypeSpecimen
                     className="text-heading"
                     sample="Upcoming lessons"
-                    usage="Section headings within a page. InterBold, 24px → 30px."
+                    usage="Section headings within a page. Poppins Bold, 24px → 30px."
                 />
                 <TypeSpecimen
                     className="text-subheading"
                     sample="Workspace details"
-                    usage="Card titles, modal titles, sub-section headings. InterBold, 18px → 22px."
+                    usage="Card titles, modal titles, sub-section headings. Poppins Bold, 18px → 22px."
                 />
                 <TypeSpecimen
                     className="text-body"
                     sample="Tutors schedule lessons with students and share one live board."
-                    usage="Default prose. Pair with text-foreground-second. InterRegular, 15px → 17px."
+                    usage="Default prose. Pair with text-foreground-second. Poppins Regular, 15px → 17px."
                 />
                 <TypeSpecimen
                     className="text-small"
                     sample="Last opened 2 hours ago"
-                    usage="Dense UI text: inputs, menu items, table cells, tab labels. InterRegular, 13px → 14px."
+                    usage="Dense UI text: inputs, menu items, table cells, tab labels. Poppins Regular, 13px → 14px."
                 />
                 <TypeSpecimen
                     className="text-caption"
                     sample="Started Tuesday, 16:30"
-                    usage="Metadata, button labels, tags, helper text. InterRegular, 11px → 12px."
+                    usage="Metadata, button labels, tags, helper text. Poppins Regular, 11px → 12px."
                 />
             </div>
         </Block>
@@ -65,27 +65,26 @@ const Typography = () => (
         >
             <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
-                    <Code>font-inter-bold</Code>
-                    <p className="font-inter-bold text-body text-foreground">
-                        InterBold — carried by every heading step. Reach for the
+                    <Code>font-poppins-bold</Code>
+                    <p className="font-poppins-bold text-body text-foreground">
+                        Poppins Bold — carried by every heading step. Reach for the
                         utility directly only when you need weight without a
                         size change.
                     </p>
                 </div>
                 <div className="flex flex-col gap-1">
-                    <Code>font-inter-regular</Code>
-                    <p className="font-inter-regular text-body text-foreground-second">
-                        InterRegular — the body face, and the default on{" "}
+                    <Code>font-poppins-regular</Code>
+                    <p className="font-poppins-regular text-body text-foreground-second">
+                        Poppins Regular — the body face, and the default on{" "}
                         <Code>body</Code>.
                     </p>
                 </div>
                 <div className="flex flex-col gap-1">
-                    <Code>font-libre</Code>
-                    <p className="font-libre text-body text-foreground-second">
-                        Libre Baskerville — a single accent face, currently used
-                        only for the workspace card title. Use it as a
-                        deliberate editorial accent, not as an alternative body
-                        font.
+                    <Code>font-montserrat</Code>
+                    <p className="font-montserrat text-body text-foreground-second">
+                        Montserrat Bold — reserved for the home page hero title
+                        and nowhere else. Everything else, headings included, is
+                        Poppins.
                     </p>
                 </div>
             </div>

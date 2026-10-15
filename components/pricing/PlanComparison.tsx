@@ -7,7 +7,7 @@ type PlanComparisonProps = {
 };
 
 const PlanComparison = ({ rows }: PlanComparisonProps) => (
-    <div className="flex w-full flex-col gap-6">
+    <div id="comparison" className="scroll-target flex w-full flex-col gap-6">
         <div className="flex flex-col gap-1">
             <h2 className="text-heading">How plans compare</h2>
             <p className="text-body text-foreground-third">
@@ -20,7 +20,7 @@ const PlanComparison = ({ rows }: PlanComparisonProps) => (
             <table className="w-full min-w-150 border-collapse text-left">
                 <thead>
                     <tr className="border-b border-foreground-third/25">
-                        <th className="p-5 text-caption font-inter-regular text-foreground-third">
+                        <th className="p-5 text-caption font-poppins-regular text-foreground-third">
                             Feature
                         </th>
                         {PLAN_ORDER.map((plan) => (

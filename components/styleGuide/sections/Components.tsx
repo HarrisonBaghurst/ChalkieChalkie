@@ -18,6 +18,12 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
     Dialog,
     DialogContent,
     DialogDescription,
@@ -374,6 +380,34 @@ const Components = () => {
             </Block>
 
             <Block
+                title="Accordion"
+                description="Radix disclosure rows with a rotating chevron and a height animation from tw-animate-css. Items carry data-open, so callers style the open row from the item rather than the trigger."
+            >
+                <Accordion type="single" collapsible className="max-w-lg">
+                    <AccordionItem value="one">
+                        <AccordionTrigger>
+                            <span className="text-body">First question</span>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <p className="text-small text-foreground-second">
+                                The answer sits under its trigger.
+                            </p>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="two">
+                        <AccordionTrigger>
+                            <span className="text-body">Second question</span>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <p className="text-small text-foreground-second">
+                                Opening one closes the other.
+                            </p>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </Block>
+
+            <Block
                 title="Overlays"
                 description="All Radix-backed, so they bring focus trapping, Escape-to-close, scroll lock and the aria wiring for free. Never rebuild a modal out of fixed divs."
             >
@@ -562,7 +596,7 @@ const Components = () => {
                 <div className="flex flex-wrap items-center gap-8">
                     <Item label="live, > 1 minute">
                         <div className="flex flex-col items-center gap-3 control-surface px-10 py-6">
-                            <span className="text-heading font-inter-bold tracking-[0.3em]">
+                            <span className="text-heading font-poppins-bold tracking-[0.3em]">
                                 K3M9QF
                             </span>
                             <InviteCountdown
@@ -574,7 +608,7 @@ const Components = () => {
                     </Item>
                     <Item label="live, < 1 minute">
                         <div className="flex flex-col items-center gap-3 control-surface px-10 py-6">
-                            <span className="text-heading font-inter-bold tracking-[0.3em]">
+                            <span className="text-heading font-poppins-bold tracking-[0.3em]">
                                 7RT2XB
                             </span>
                             <InviteCountdown
@@ -586,7 +620,7 @@ const Components = () => {
                     </Item>
                     <Item label="expired">
                         <div className="flex flex-col items-center gap-3 control-surface px-10 py-6 opacity-60">
-                            <span className="text-heading font-inter-bold tracking-[0.3em]">
+                            <span className="text-heading font-poppins-bold tracking-[0.3em]">
                                 7RT2XB
                             </span>
                             <InviteCountdown

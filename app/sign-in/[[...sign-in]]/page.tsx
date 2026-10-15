@@ -15,7 +15,7 @@ const page = () => {
                     elements: {
                         card: "brand-border shadow-2xl",
                         cardBox: "shadow-none",
-                        headerTitle: "font-inter-bold",
+                        headerTitle: "font-poppins-bold",
                     },
                 }}
             />

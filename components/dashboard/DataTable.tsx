@@ -13,7 +13,7 @@ import { DENSITY_ROW_CLASS, useTableDensity } from "./tableDensity";
 const TABLE_CLASS = "w-full table-fixed border-separate border-spacing-0";
 
 const HEAD_CELL_CLASS =
-    "px-3 py-3 text-left text-caption font-inter-regular text-foreground-third";
+    "px-3 py-3 text-left text-caption font-poppins-regular text-foreground-third";
 
 const CELL_CLASS =
     "px-3 align-middle text-small border-b border-foreground-third/10";

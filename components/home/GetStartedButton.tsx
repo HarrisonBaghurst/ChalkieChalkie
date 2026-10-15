@@ -5,13 +5,24 @@ import { Button } from "@/components/ui/button";
 import StepperFormDialog from "../forms/StepperFormDialog";
 import { BETA_REQUEST } from "@/lib/forms/betaRequest";
 
-const BetaSignUpButton = () => {
+const GetStartedButton = ({
+    state,
+    className,
+}: {
+    state: "primary" | "secondary";
+    className?: string;
+}) => {
     const [showSendMessage, setShowSendMessage] = useState(false);
 
     return (
         <SignedOut>
-            <Button size="lg" onClick={() => setShowSendMessage(true)}>
-                Request Beta Access
+            <Button
+                size={state === "primary" ? "lg" : "sm"}
+                variant={state === "primary" ? "default" : "secondary"}
+                onClick={() => setShowSendMessage(true)}
+                className={className}
+            >
+                Get started
             </Button>
             {showSendMessage && (
                 <StepperFormDialog
@@ -23,4 +34,4 @@ const BetaSignUpButton = () => {
     );
 };
 
-export default BetaSignUpButton;
+export default GetStartedButton;

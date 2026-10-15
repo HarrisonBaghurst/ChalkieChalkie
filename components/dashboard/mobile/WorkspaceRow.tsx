@@ -85,7 +85,7 @@ const WorkspaceRow = ({
                 <div className="flex min-w-0 flex-1 flex-col">
                     <span
                         className={cn(
-                            "truncate text-small font-inter-bold",
+                            "truncate text-small font-poppins-bold",
                             workspace.title
                                 ? "text-foreground"
                                 : "text-foreground-third",

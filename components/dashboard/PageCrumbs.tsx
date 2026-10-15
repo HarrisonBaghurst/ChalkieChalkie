@@ -41,7 +41,7 @@ const PageCrumbs = ({ crumbs, className }: PageCrumbsProps) => (
                                 aria-current={last ? "page" : undefined}
                                 className={
                                     last
-                                        ? "font-inter-bold text-foreground-second"
+                                        ? "font-poppins-bold text-foreground-second"
                                         : "text-foreground-third"
                                 }
                             >

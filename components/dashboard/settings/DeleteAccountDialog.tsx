@@ -199,7 +199,7 @@ const DeleteAccountDialog = ({
                     <div className="flex flex-col gap-2">
                         <p className="text-small text-foreground-second">
                             Type{" "}
-                            <span className="font-inter-bold text-foreground">
+                            <span className="font-poppins-bold text-foreground">
                                 {DELETE_ACCOUNT_PHRASE}
                             </span>{" "}
                             to confirm.

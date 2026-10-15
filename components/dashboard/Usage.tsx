@@ -22,7 +22,7 @@ const Meter = ({ meter }: { meter: UsageMeter }) => (
             <p className="text-body">{meter.label}</p>
             <p
                 className={cn(
-                    "text-body font-inter-bold text-nowrap",
+                    "text-body font-poppins-bold text-nowrap",
                     meter.atLimit ? "text-destructive" : "text-foreground",
                 )}
             >
@@ -57,7 +57,7 @@ const Usage = ({ entitlements, usage, linkedStudents, planId }: UsageProps) => {
     return (
         <div className={cn(PANEL_CLASS, "flex-1 min-w-0")}>
             <div className="flex items-center justify-between gap-3">
-                <p className="text-caption font-inter-regular">Your plan</p>
+                <p className="text-caption font-poppins-regular">Your plan</p>
                 {planId && (
                     <Badge variant="highlight">{PLAN_LABELS[planId]}</Badge>
                 )}

@@ -175,7 +175,7 @@ const LinkCodeDialog = ({
                             </div>
                         ) : invite ? (
                             <div className="flex flex-col items-center gap-3 control-surface py-6">
-                                <span className="text-heading font-inter-bold tracking-[0.3em]">
+                                <span className="text-heading font-poppins-bold tracking-[0.3em]">
                                     {invite.code}
                                 </span>
                                 <InviteCountdown

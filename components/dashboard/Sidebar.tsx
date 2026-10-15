@@ -45,7 +45,7 @@ const navItemClass =
     "flex gap-3 items-center radius-tag border border-transparent px-2 py-2 transition-colors";
 
 const navItemEnabledClass =
-    "bg-accent text-foreground-second font-inter-bold cursor-pointer hover:bg-foreground-third/35";
+    "bg-accent text-foreground-second font-poppins-bold cursor-pointer hover:bg-foreground-third/35";
 
 const railRowClass = (collapsed: CollapseState) =>
     byCollapseState(
@@ -233,7 +233,7 @@ const Sidebar = ({
             navItemClass,
             railRowClass(collapsed),
             item.active
-                ? "bg-foreground text-background! font-inter-bold cursor-pointer"
+                ? "bg-foreground text-background! font-poppins-bold cursor-pointer"
                 : item.status
                   ? navItemEnabledClass
                   : "bg-accent text-foreground-second cursor-not-allowed",
@@ -332,7 +332,7 @@ const Sidebar = ({
                     )}
                     <div
                         className={cn(
-                            "font-inter-bold flex-col leading-tight",
+                            "font-poppins-bold flex-col leading-tight",
                             byCollapseState(
                                 collapsed,
                                 "hidden",

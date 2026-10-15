@@ -87,7 +87,7 @@ const Stepper = ({
                             >
                                 <div
                                     className={cn(
-                                        "w-7 h-7 rounded-full flex items-center justify-center text-caption font-inter-bold transition-colors",
+                                        "w-7 h-7 rounded-full flex items-center justify-center text-caption font-poppins-bold transition-colors",
                                         active
                                             ? "bg-foreground text-background"
                                             : complete

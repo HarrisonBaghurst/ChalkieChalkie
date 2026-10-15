@@ -15,13 +15,13 @@ export const clerkAppearance: Appearance = {
         colorShimmer: "rgba(255, 255, 255, 0.08)",
         colorDanger: "hsl(0, 70%, 55%)",
         borderRadius: "0.5rem", // ~ --radius-md
-        fontFamily: "InterRegular, var(--font-sans), sans-serif",
-        fontFamilyButtons: "InterBold, var(--font-sans), sans-serif",
+        fontFamily: "Poppins, var(--font-sans), sans-serif",
+        fontFamilyButtons: "PoppinsBold, var(--font-sans), sans-serif",
     },
     elements: {
         formButtonPrimary:
-            "font-inter-bold normal-case shadow-none hover:opacity-90 transition-opacity",
-        headerTitle: "font-inter-bold",
+            "font-poppins-bold normal-case shadow-none hover:opacity-90 transition-opacity",
+        headerTitle: "font-poppins-bold",
         userButtonPopoverCard: "border border-white/5 shadow-xl",
         userButtonPopoverActionButton:
             "hover:bg-white/5 transition-colors",

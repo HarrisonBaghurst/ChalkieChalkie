@@ -42,7 +42,7 @@ const ConnectionRow = ({
             >
                 <UserAvatar user={counterparty} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-small font-inter-bold text-foreground">
+                    <span className="truncate text-small font-poppins-bold text-foreground">
                         {fullName || counterparty.email}
                     </span>
                     <span className="truncate text-caption text-foreground-third">

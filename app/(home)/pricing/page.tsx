@@ -26,38 +26,37 @@ const page = async () => {
             : null;
 
     return (
-        <div className="px-[8dvw] py-[8svh] flex flex-col gap-[10svh]">
-            <div className="flex flex-col gap-6 w-fit">
-                <h1 className="text-display w-fit">Choose your plan</h1>
-                <p className="text-subheading font-inter-regular text-foreground-third">
-                    Plans are for tutors. Students don&apos;t need one. You can
-                    cancel whenever you like.
-                </p>
-            </div>
+        <>
+            <div className="px-[8dvw] py-[8svh] flex flex-col gap-[10svh]">
+                <div className="flex flex-col gap-6 w-fit">
+                    <h1 className="text-display w-fit">Choose your plan</h1>
+                    <p className="text-subheading font-poppins-regular text-foreground-third">
+                        Plans are for tutors. Students don&apos;t need one. You can
+                        cancel whenever you like.
+                    </p>
+                </div>
 
-            {(row?.pendingPlan || row?.cancelsAt) && (
-                <PendingPlanBanner
+                {(row?.pendingPlan || row?.cancelsAt) && (
+                    <PendingPlanBanner
+                        currentPlan={currentPlan}
+                        pendingPlan={row.pendingPlan}
+                        pendingPlanAt={row.pendingPlanAt}
+                        cancelsAt={row.cancelsAt}
+                    />
+                )}
+
+                <PricingTiers
                     currentPlan={currentPlan}
-                    pendingPlan={row.pendingPlan}
-                    pendingPlanAt={row.pendingPlanAt}
-                    cancelsAt={row.cancelsAt}
+                    signedIn={!!userId}
+                    hasSubscription={!!row?.stripeSubscriptionId}
+                    currentPeriodEnd={row?.currentPeriodEnd ?? null}
+                    cancelling={!!row?.cancelsAt}
                 />
-            )}
 
-            <PricingTiers
-                currentPlan={currentPlan}
-                signedIn={!!userId}
-                hasSubscription={!!row?.stripeSubscriptionId}
-                currentPeriodEnd={row?.currentPeriodEnd ?? null}
-                cancelling={!!row?.cancelsAt}
-            />
-
-            <PlanComparison rows={planComparison()} />
-
-            <div className="relative w-full">
-                <Footer />
+                <PlanComparison rows={planComparison()} />
             </div>
-        </div>
+            <Footer />
+        </>
     );
 };
 

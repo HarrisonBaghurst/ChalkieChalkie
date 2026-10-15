@@ -14,9 +14,9 @@ const FOREGROUND_SECOND = "#cdcbcb";
 const FOREGROUND_THIRD = "#666666";
 
 const OpengraphImage = async () => {
-    const [interBold, interRegular] = await Promise.all([
-        readFile(join(process.cwd(), "public/fonts/Inter_18pt-Bold.ttf")),
-        readFile(join(process.cwd(), "public/fonts/Inter_18pt-Regular.ttf")),
+    const [poppinsBold, poppinsRegular] = await Promise.all([
+        readFile(join(process.cwd(), "public/fonts/Poppins-Bold.ttf")),
+        readFile(join(process.cwd(), "public/fonts/Poppins-Regular.ttf")),
     ]);
 
     return new ImageResponse(
@@ -49,7 +49,7 @@ const OpengraphImage = async () => {
                 />
                 <div
                     style={{
-                        fontFamily: "InterBold",
+                        fontFamily: "PoppinsBold",
                         fontSize: 28,
                         letterSpacing: -0.4,
                         color: FOREGROUND_SECOND,
@@ -70,7 +70,7 @@ const OpengraphImage = async () => {
                     style={{
                         display: "flex",
                         flexDirection: "column",
-                        fontFamily: "InterBold",
+                        fontFamily: "PoppinsBold",
                         fontSize: 84,
                         lineHeight: 1.02,
                         letterSpacing: -2,
@@ -82,7 +82,7 @@ const OpengraphImage = async () => {
                 </div>
                 <div
                     style={{
-                        fontFamily: "InterRegular",
+                        fontFamily: "Poppins",
                         fontSize: 32,
                         color: FOREGROUND_SECOND,
                     }}
@@ -105,14 +105,14 @@ const OpengraphImage = async () => {
             ...size,
             fonts: [
                 {
-                    name: "InterBold",
-                    data: interBold,
+                    name: "PoppinsBold",
+                    data: poppinsBold,
                     style: "normal",
                     weight: 400,
                 },
                 {
-                    name: "InterRegular",
-                    data: interRegular,
+                    name: "Poppins",
+                    data: poppinsRegular,
                     style: "normal",
                     weight: 400,
                 },

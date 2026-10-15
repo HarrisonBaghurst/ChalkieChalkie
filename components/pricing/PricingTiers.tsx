@@ -25,7 +25,10 @@ const PricingTiers = ({
     currentPeriodEnd,
     cancelling,
 }: PricingTiersProps) => (
-    <div className="grid w-full items-stretch gap-6 md:grid-cols-3">
+    <div
+        id="plans"
+        className="scroll-target grid w-full items-stretch gap-6 md:grid-cols-3"
+    >
         {PLAN_ORDER.map((plan) => {
             const copy = PLAN_COPY[plan];
             const current = currentPlan === plan;
@@ -35,7 +38,7 @@ const PricingTiers = ({
                     key={plan}
                     className={cn(
                         current ? ACTIVE_SURFACE : PANEL_SURFACE,
-                        "group/plan flex flex-col gap-6",
+                        "group/plan flex flex-col gap-6 shadow-2xl",
                     )}
                 >
                     <div className="flex flex-col gap-4">

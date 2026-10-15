@@ -12,7 +12,9 @@ const HeroLoginButton = () => {
 
     return (
         <SignedOut>
-            <Button onClick={handleLogin}>Sign In</Button>
+            <Button onClick={handleLogin} size={"lg"} variant="secondary">
+                Sign in
+            </Button>
         </SignedOut>
     );
 };

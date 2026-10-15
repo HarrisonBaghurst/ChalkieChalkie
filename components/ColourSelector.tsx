@@ -116,7 +116,7 @@ const ColourSelector = ({
                                 style={{ backgroundColor: code }}
                             />
                             <span className="px-1.5 py-1 leading-tight">
-                                <span className="block text-[10px] font-inter-bold text-foreground">
+                                <span className="block text-[10px] font-poppins-bold text-foreground">
                                     {colour}
                                 </span>
                                 <span className="block text-[9px] text-foreground-third">

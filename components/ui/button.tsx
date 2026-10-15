@@ -5,14 +5,14 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-    "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding whitespace-nowrap transition-all outline-none select-none cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:opacity-40 disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+    "group/button inline-flex shrink rounded-full w-fit items-center justify-center border border-transparent bg-clip-padding whitespace-nowrap transition-all outline-none select-none cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:opacity-40 disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     {
         variants: {
             variant: {
                 default:
-                    "bg-primary text-primary-foreground hover:bg-primary/90",
+                    "bg-brand border-2 border-brand-light text-primary-foreground hover:bg-brand/85",
                 secondary:
-                    "bg-secondary text-secondary-foreground hover:bg-accent aria-expanded:bg-accent",
+                    "border-2 border-foreground text-secondary-foreground hover:bg-accent",
                 outline:
                     "bg-accent text-foreground hover:bg-foreground-third/35 aria-expanded:bg-foreground-third/35",
                 ghost: "text-foreground hover:bg-accent aria-expanded:bg-accent",
@@ -24,9 +24,9 @@ const buttonVariants = cva(
             },
             size: {
                 xs: "h-fit gap-1 rounded-[min(var(--radius-md),10px)] px-2 py-0.5 text-caption",
-                sm: "h-fit gap-1.5 rounded-[min(var(--radius-md),12px)] px-3 py-1 text-caption",
+                sm: "h-fit gap-1.5 rounded-full px-5 py-2 text-lg",
                 default: "h-fit gap-1.5 px-5 py-2 text-caption",
-                lg: "h-fit gap-2 px-7 py-2.5 text-body",
+                lg: "h-fit gap-2 px-6 py-2 text-body font-poppins-bold",
                 icon: "size-9",
                 "icon-xs": "size-6 rounded-[min(var(--radius-md),10px)]",
                 "icon-sm": "size-7 rounded-[min(var(--radius-md),12px)]",

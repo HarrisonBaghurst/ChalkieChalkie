@@ -59,7 +59,7 @@ const NextContent = ({
     days: number;
 }) => (
     <div className="flex flex-1 flex-col gap-6 md:pr-8">
-        <p className="text-caption font-inter-regular">Coming up next</p>
+        <p className="text-caption font-poppins-regular">Coming up next</p>
         <div className="grid flex-1 grid-cols-[auto_1fr] grid-rows-[auto_1fr_auto] items-start gap-x-5 gap-y-6">
             {counterparty ? (
                 <UserAvatar user={counterparty} size="lg" className="size-12" />
@@ -67,10 +67,10 @@ const NextContent = ({
                 <div className="size-12 radius-tag bg-foreground-third/40" />
             )}
             <div className="flex flex-col gap-2">
-                <p className="text-heading font-inter-bold">
+                <p className="text-heading font-poppins-bold">
                     {formatSessionTime(workspace.startTime)}
                 </p>
-                <p className="text-body font-inter-bold text-foreground-second leading-5.5">
+                <p className="text-body font-poppins-bold text-foreground-second leading-5.5">
                     {workspace.title}
                 </p>
             </div>
@@ -148,7 +148,7 @@ const Next = ({ workspace, usersMap, viewerId, paired }: NextProps) => {
                     paired ? "h-auto min-h-50" : "h-50",
                 )}
             >
-                <p className="text-caption font-inter-regular">
+                <p className="text-caption font-poppins-regular">
                     Coming up next
                 </p>
                 <p className="text-subheading">No upcoming sessions</p>

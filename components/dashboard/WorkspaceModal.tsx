@@ -237,7 +237,7 @@ const WorkspaceModalContent = ({
                                         size="sm"
                                         onClick={handleDelete}
                                         disabled={deleting}
-                                        className="text-red-500 font-inter-bold hover:text-red-600"
+                                        className="text-red-500 font-poppins-bold hover:text-red-600"
                                     >
                                         {deleting ? "Deleting..." : "Delete"}
                                     </Button>

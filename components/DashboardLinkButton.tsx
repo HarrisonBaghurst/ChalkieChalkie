@@ -1,11 +1,10 @@
 "use client";
 
-import React from "react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { SignedIn } from "@clerk/nextjs";
 
-const DashboardLinkButton = () => {
+const DashboardLinkButton = ({ className }: { className?: string }) => {
     const router = useRouter();
 
     const handleClick = () => {
@@ -14,7 +13,7 @@ const DashboardLinkButton = () => {
 
     return (
         <SignedIn>
-            <Button size="lg" onClick={handleClick}>
+            <Button size="lg" onClick={handleClick} className={className}>
                 Open Dashboard
             </Button>
         </SignedIn>

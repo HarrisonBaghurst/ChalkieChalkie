@@ -120,7 +120,7 @@ const TabBar = ({
                                 className={cn(
                                     "text-caption",
                                     active
-                                        ? "text-foreground font-inter-bold"
+                                        ? "text-foreground font-poppins-bold"
                                         : "text-foreground-second",
                                 )}
                             >

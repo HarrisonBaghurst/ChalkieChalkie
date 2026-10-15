@@ -1,36 +1,14 @@
 import { useOthers } from "@/hooks/realtime/hooks";
 import { RefObject, useEffect, useRef } from "react";
 import { CanvasState } from "@/types/canvasStateTypes";
-import { getFullName, getUserColour, UNNAMED_USER } from "@/lib/userColour";
-import { cn } from "@/lib/utils";
+import { getFullName, getUserColour } from "@/lib/userColour";
+import RemoteCursor, { UserPill } from "@/components/RemoteCursor";
 
 const SELECTION_LABEL_GAP = 6;
 
 interface CursorLayerProps {
     canvasStateRef: RefObject<CanvasState>;
 }
-
-const UserPill = ({
-    colour,
-    name,
-    className,
-}: {
-    colour: string;
-    name: string;
-    className?: string;
-}) => (
-    <div
-        className={cn(
-            "flex items-center px-2.5 py-1 rounded-full whitespace-nowrap",
-            className,
-        )}
-        style={{ backgroundColor: colour }}
-    >
-        <span className="text-caption font-inter-bold text-brand-foreground">
-            {name || UNNAMED_USER}
-        </span>
-    </div>
-);
 
 const CursorLayer = ({ canvasStateRef }: CursorLayerProps) => {
     const others = useOthers();
@@ -128,22 +106,7 @@ const CursorLayer = ({ canvasStateRef }: CursorLayerProps) => {
                             willChange: "transform",
                         }}
                     >
-                        <span
-                            style={{
-                                display: "block",
-                                width: 24,
-                                height: 24,
-                                WebkitMask:
-                                    "url(/icons/mouse-pointer-2.svg) center/contain no-repeat",
-                                mask: "url(/icons/mouse-pointer-2.svg) center/contain no-repeat",
-                                backgroundColor: colour,
-                            }}
-                        />
-                        <UserPill
-                            colour={colour}
-                            name={name}
-                            className="absolute left-4 top-4"
-                        />
+                        <RemoteCursor colour={colour} name={name} />
                     </div>
                 );
             })}

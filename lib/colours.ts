@@ -61,3 +61,7 @@ export const HIGHLIGHT_COLOURS: { colour: string; code: string }[] = [
         code: "#b3edd3",
     },
 ];
+
+export const penColour = (name: string): string =>
+    PEN_COLOURS.find(({ colour }) => colour === name)?.code ??
+    PEN_COLOURS[0].code;

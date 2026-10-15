@@ -37,7 +37,7 @@ const InviteCountdown = ({ expiresAt, onExpire }: InviteCountdownProps) => {
         <span
             suppressHydrationWarning
             className={cn(
-                "font-inter-bold tabular-nums",
+                "font-poppins-bold tabular-nums",
                 isExpired
                     ? "text-foreground-third"
                     : remainingMs <= 60_000

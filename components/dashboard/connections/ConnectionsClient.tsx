@@ -248,7 +248,7 @@ const ConnectionsClient = ({
 
                         {showCapNotice && (
                             <div className="radius-surface border border-foreground-third/15 bg-card-background px-4 py-3">
-                                <p className="text-small font-inter-bold text-foreground">
+                                <p className="text-small font-poppins-bold text-foreground">
                                     {inactiveCount} connection
                                     {inactiveCount === 1 ? " is" : "s are"} inactive
                                 </p>

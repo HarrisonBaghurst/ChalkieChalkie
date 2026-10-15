@@ -109,7 +109,7 @@ const BoardHeader = () => {
                 <div className="w-10 h-10 radius-tag bg-foreground-third/40 shrink-0" />
             )}
 
-            <div className="font-inter-bold flex flex-col leading-tight">
+            <div className="font-poppins-bold flex flex-col leading-tight">
                 <p className="text-caption text-foreground-second">
                     {`${hostFirstName}'s`}
                 </p>
