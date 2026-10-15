@@ -1,10 +1,17 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/nextjs";
+import {
+    ClerkLoading,
+    SignedIn,
+    SignedOut,
+    UserButton,
+    useUser,
+} from "@clerk/nextjs";
 import UserAvatar from "@/components/UserAvatar";
 import Image from "next/image";
 import GetStartedButton from "./GetStartedButton";
+import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
     const pathname = usePathname();
@@ -32,8 +39,32 @@ const Navbar = () => {
         </Link>
     );
 
+    const guestBrand = (
+        <div className="flex gap-4 items-center">
+            <Image
+                src={"/icons/chalkie-small-symbol.svg"}
+                width={50}
+                height={50}
+                alt="Chalkie Chalkie logo"
+            />
+            <div
+                className={`font-poppins-bold flex flex-col leading-tight ${
+                    !isAtBrandTarget ? "cursor-pointer" : ""
+                }`}
+                onClick={
+                    !isAtBrandTarget ? () => router.push(brandHref) : undefined
+                }
+            >
+                <p className="text-xs text-foreground-second translate-y-1">
+                    Welcome to
+                </p>
+                <p className="text-lg font-poppins-bold">Chalkie Chalkie</p>
+            </div>
+        </div>
+    );
+
     return (
-        <div className="h-fit py-[2svh] px-4 lg:px-[6dvw] fixed w-full flex justify-between items-center z-40">
+        <div className="h-[calc(50px+4svh)] px-4 lg:px-[6dvw] fixed w-full flex justify-between items-center z-40">
             <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 -z-10 bg-card backdrop-blur-sm border-b border-foreground/10"
@@ -83,32 +114,18 @@ const Navbar = () => {
                 </div>
                 {pricingLink}
             </SignedIn>
-            <SignedOut>
-                <div className="flex gap-4 items-center">
-                    <Image
-                        src={"/icons/chalkie-small-symbol.svg"}
-                        width={50}
-                        height={50}
-                        alt="Chalkie Chalkie logo"
-                    />
-                    <div
-                        className={`font-poppins-bold flex flex-col leading-tight ${
-                            !isAtBrandTarget ? "cursor-pointer" : ""
-                        }`}
-                        onClick={
-                            !isAtBrandTarget
-                                ? () => router.push(brandHref)
-                                : undefined
-                        }
-                    >
-                        <p className="text-xs text-foreground-second translate-y-1">
-                            Welcome to
-                        </p>
-                        <p className="text-lg font-poppins-bold">
-                            Chalkie Chalkie
-                        </p>
-                    </div>
+            <ClerkLoading>
+                {guestBrand}
+                <div className="flex items-center gap-12">
+                    {pricingLink}
+                    {signInLink}
+                    <Button size="sm" variant="secondary" tabIndex={-1}>
+                        Get started
+                    </Button>
                 </div>
+            </ClerkLoading>
+            <SignedOut>
+                {guestBrand}
                 <div className="flex items-center gap-12">
                     {pricingLink}
                     {signInLink}

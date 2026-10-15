@@ -63,21 +63,14 @@ const FAQSection = () => {
                     type="single"
                     collapsible
                     defaultValue={QUESTIONS[0].question}
+                    style={{ "--faq-colour": PEACH } as React.CSSProperties}
                     className="border-t border-border"
                 >
                     {QUESTIONS.map(({ question, answer }, i) => {
-                        const colour =
-                            HIGHLIGHT_COLOURS[i % HIGHLIGHT_COLOURS.length]
-                                .code;
                         return (
                             <AccordionItem
                                 key={question}
                                 value={question}
-                                style={
-                                    {
-                                        "--faq-colour": colour,
-                                    } as React.CSSProperties
-                                }
                                 className="group/faq relative transition-colors data-open:border-(--faq-colour)/60"
                             >
                                 <span
@@ -86,7 +79,7 @@ const FAQSection = () => {
                                 />
                                 <AccordionTrigger className="pl-6 py-6 hover:text-foreground">
                                     <span className="flex items-baseline gap-4">
-                                        <span className="text-caption font-poppins-bold text-foreground-third tabular-nums transition-colors group-data-open/faq:text-(--faq-colour)">
+                                        <span className="w-6 shrink-0 text-caption font-poppins-bold text-foreground-third tabular-nums transition-colors group-data-open/faq:text-(--faq-colour)">
                                             {String(i + 1).padStart(2, "0")}
                                         </span>
                                         <span className="text-subheading">

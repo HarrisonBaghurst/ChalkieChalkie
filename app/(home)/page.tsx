@@ -2,6 +2,9 @@ import DashboardLinkButton from "@/components/DashboardLinkButton";
 import Footer from "@/components/Footer";
 import GetStartedButton from "@/components/home/GetStartedButton";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ClerkLoading } from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
 import HeroLoginButton from "@/components/home/HeroLoginButton";
 import HeroBoard from "@/components/home/HeroBoard";
 import Highlighter from "@/components/home/Highlighter";
@@ -45,6 +48,14 @@ const page = () => {
                             <GetStartedButton state={"primary"} />
                             <DashboardLinkButton />
                             <HeroLoginButton />
+                            <ClerkLoading>
+                                <Button size="lg" tabIndex={-1}>
+                                    Get started
+                                </Button>
+                                <Button asChild size="lg" variant="secondary">
+                                    <Link href="/sign-in">Sign in</Link>
+                                </Button>
+                            </ClerkLoading>
                             <SketchStroke
                                 shape={HERO_ARROW}
                                 colour="var(--brand)"
