@@ -11,6 +11,8 @@ const page = () => {
     return (
         <div className="w-full h-dvh flex items-center justify-center bg-background grid-paper">
             <SignIn
+                fallbackRedirectUrl="/dashboard"
+                signUpFallbackRedirectUrl="/dashboard"
                 appearance={{
                     elements: {
                         card: "brand-border shadow-2xl",

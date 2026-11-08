@@ -9,7 +9,7 @@
 - `app/dashboard/connections/` — Tutor↔student linking: "Your Students" (tutor) / "Your Tutors" (student), invite-code exchange in a Dialog (`components/dashboard/connections/`)
 - `app/dashboard/settings/` — Plan, Billing and Danger zone for the signed-in user (`components/dashboard/settings/`); admins get an empty state. See [docs/dashboard.md](dashboard.md)
 - `app/board/[boardId]/` — The whiteboard canvas page; wraps `<Workspace>` in the realtime `<Room>` provider (`Room.tsx`)
-- `app/sign-in/` — Clerk sign-in page (styled via `lib/clerkAppearance.ts`)
+- `app/sign-in/` — Clerk sign-in page (styled via `lib/clerkAppearance.ts`). `<SignIn>` sets `fallbackRedirectUrl` and `signUpFallbackRedirectUrl` to `/dashboard`, overriding the env fallbacks, so a plain Login lands on the dashboard; an explicit `redirect_url` (a protected `/board` link via `proxy.ts`, or `/pricing` from `PlanActionButton`) still wins
 - `app/style-guide/` — Admin-only design system reference (see above)
 - `app/forbidden/` — Shown when a user fails workspace access (403 from realtime-auth)
 - `app/checkout/success/` — Stripe's `success_url` after a first purchase, `/checkout/success?plan=<PlanId>`. A static thank-you on `grid-paper` naming the plan from `PLAN_LABELS`; it does not poll or read `user_plans`, since the webhook normally lands before the redirect. `plan` is cosmetic only, and anything that is not a `PlanId` 404s

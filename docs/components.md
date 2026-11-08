@@ -78,7 +78,11 @@ components/
   Footer.tsx              ← full-bleed bg-background-second band that owns its own
                             padding and max-w-332 column; render it bare at the
                             bottom of a page, never inside a padded wrapper
-  home/                   ← Navbar (shared with dashboard/legal; on / only it
+  home/                   ← Navbar (shared with dashboard/legal; the same
+                            wordmark for everyone, with Login + Get started
+                            signed out and a Logout that redirects to /
+                            signed in, so the mobile dashboard header has no
+                            avatar or account menu; on / only it
                             gets a bg-background bar plus two concave
                             radial-gradient corners at the radius-4xl of the
                             hero panel, inset by the navbar's own px, so content

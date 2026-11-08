@@ -3,7 +3,7 @@
 Create `.env.local` with:
 
 - `NEXT_PUBLIC_REALTIME_URL` (e.g. `wss://realtime.chalkiechalkie.com`, or `ws://localhost:8787` against `wrangler dev`), `REALTIME_TICKET_SECRET`, `REALTIME_ADMIN_SECRET` — the last two are shared with the Worker and set there with `wrangler secret put`. `lib/realtimeAdmin.ts` derives its HTTP origin from `NEXT_PUBLIC_REALTIME_URL` by swapping the `ws` scheme, so the two can never drift apart
-- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL`
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL` (both overridden to `/dashboard` by props on `<SignIn>` in `app/sign-in/`, so their values only matter for Clerk flows that bypass that page)
 - `SUPABASE_URL`, `SUPABASE_SECRET_KEY`
 - `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` — Cloudflare R2, where every pasted image and rasterised PDF page is stored. The API token needs **Object Read & Write** on that bucket and nothing more. The bucket must stay **private**: no public dev URL, no unauthenticated custom domain, since the app's own route is the only thing that authorises a read (see Image Storage & Serving below)
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — rate limiting and the plan/role cache in `lib/serverPlan.ts`
