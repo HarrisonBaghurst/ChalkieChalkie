@@ -78,22 +78,52 @@ components/
   Footer.tsx              ← full-bleed bg-background-second band that owns its own
                             padding and max-w-332 column; render it bare at the
                             bottom of a page, never inside a padded wrapper
-  home/                   ← Navbar (shared with dashboard/legal), hero CTAs,
-                            WhatIsSection, HowItWorksSection (three step cards,
-                            each topped by a static mock of the real UI from
-                            StepIllustrations — demo tutor and student ids are
-                            chosen for their blobatar colours, amber and teal,
-                            which also colour the static SketchStroke arrows
-                            between cards; its eyebrow label sits on Highlighter,
-                            an SVG stroke in a HIGHLIGHT_COLOURS pastel sized in
-                            em so it tracks whatever text it wraps),
+  home/                   ← Navbar (shared with dashboard/legal; on / only it
+                            gets a bg-background bar plus two concave
+                            radial-gradient corners at the radius-4xl of the
+                            hero panel, inset by the navbar's own px, so content
+                            scrolling under it keeps a rounded top), Hero (an
+                            inset rounded shader-gradient.webp panel filling
+                            at least the viewport below the navbar, holding the
+                            centred h1 wrapped in SelectionFrame (a
+                            border-2 foreground/50 box with solid foreground
+                            corner squares, so it reads as selected on the
+                            board, with a static "Chalkie Chalkie"
+                            RemoteCursor gripping its bottom-right handle),
+                            HeroEquation (a static foreground SVG of
+                            hand-traced strokes from data/heroEquations.json:
+                            pythagoras top-left, euler bottom-right),
+                            subheading and CTA above
+                            HeroThumbnailWall: one bordered frame clipping a
+                            static grid of board thumbnails rotated -12° in
+                            plane; below the panel, on the frame colour, a
+                            centred h2, body, rule and HERO_TAGS row), hero CTAs,
+                            WhatIsSection, HowItWorksSection (server component:
+                            a header below a border-t hairline, label on the
+                            left and, on the right, an h2 plus an intro
+                            paragraph, then
+                            three full-width cards,
+                            a row on lg and stacked
+                            below, each its own rounded tile from STEPS.texture
+                            (shader-gradient-grey.webp turned 180° by
+                            STEPS.backdrop, or its pre-rotated -cw/-ccw portrait
+                            copies, so nothing is zoomed; served unoptimized
+                            so Next does not re-encode the gradient into
+                            blocks), with the StepIllustrations mock on top and the
+                            title and body under it; on lg each card is a
+                            two-row subgrid so all three titles line up —
+                            demo tutor and student ids are chosen for their
+                            blobatar colours, amber and teal; Highlighter, used
+                            by the other sections' eyebrow labels, is an SVG
+                            stroke in a HIGHLIGHT_COLOURS pastel sized in em so
+                            it tracks whatever text it wraps),
                             FeaturesSection (a five-column bento of
                             features/ tiles: LiveTogether 3×2, ToolsDemo,
                             MaterialDemo, PencilDemo, LinkedStudents 3 wide.
                             Each is a FeatureTile, an @container card whose
                             top plays its own strokeTimeline once on scroll-in
-                            via usePlayback, then shows Replay. Dots only where
-                            the top is the board itself (dotted={false} on
+                            via usePlayback, then shows Replay. Grid paper only where
+                            the top is the board itself (gridded={false} on
                             PencilDemo and LinkedStudents); never animate a
                             tool the board does not have.
                             Handwriting lives in data/featureStrokes.json.
@@ -123,7 +153,7 @@ components/
                             when signed in) as the page's closing CTA),
                             MockBoard (the
                             fake workspace frame: header, Live badge, avatars,
-                            toolbar, dotted body), HeroBoard (the hero's
+                            toolbar, grid-paper body), HeroBoard (the hero's
                             MockBoard: the tutor writes data/heroEquation.json
                             stroke by stroke, then the student highlights the
                             answer), WhatIsMockups (one MockBoard over

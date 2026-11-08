@@ -229,7 +229,7 @@ const Workspace = ({ workspaceId }: { workspaceId: string }) => {
                     />
                     <canvas
                         ref={canvasRef}
-                        className="w-full h-full dotted-paper overflow-hidden touch-none select-none overscroll-none [-webkit-touch-callout:none]"
+                        className="w-full h-full grid-paper overflow-hidden touch-none select-none overscroll-none [-webkit-touch-callout:none]"
                     />
                 </div>
             ) : (

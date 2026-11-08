@@ -23,7 +23,7 @@ These apply to every edit, whatever you are working on:
 
 - **No comments.** See above.
 - **Four-space indentation.** There is no Prettier config, so a bare `npx prettier --write` reformats to two spaces. Files under `components/ui/` came from the shadcn registry at two spaces and are left as-is.
-- **Merge classes with `cn()`** from `lib/utils.ts` — it registers the `text-display … text-caption` scale with tailwind-merge, which otherwise mistakes those for text colours and drops one of size/colour.
+- **Merge classes with `cn()`** from `lib/utils.ts` — it registers the `text-hero … text-caption` scale with tailwind-merge, which otherwise mistakes those for text colours and drops one of size/colour.
 - **Semantic tokens only** — never literal colours or stock Tailwind greys.
 - **The type scale** (`text-body`, `text-caption`, …), never raw `text-sm`/`text-lg`.
 - **Rounding tiers** `radius-tag` / `radius-control` / `radius-surface` over raw `rounded-*`.

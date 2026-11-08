@@ -137,10 +137,10 @@ const Surfaces = () => (
         >
             <Grid cols={2}>
                 <div className="flex flex-col gap-2">
-                    <div className="dotted-paper radius-surface h-24 w-full bg-background" />
-                    <Code>.dotted-paper</Code>
+                    <div className="grid-paper radius-surface h-24 w-full bg-background" />
+                    <Code>.grid-paper</Code>
                     <Caption>
-                        40px dot grid. The whiteboard surface — also used on the
+                        1px squared grid in --paper-line, 40px on the board. The whiteboard surface — also used on the
                         sign-in, 404 and fullscreen loader pages so they read as
                         part of the board.
                     </Caption>

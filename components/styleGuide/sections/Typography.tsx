@@ -15,7 +15,7 @@ const Typography = () => (
         title="Typography"
         intro={
             <>
-                Six semantic steps, declared in <Code>@layer components</Code> in{" "}
+                Seven semantic steps, declared in <Code>@layer components</Code> in{" "}
                 <Code>app/globals.css</Code>. Each one bundles a family, a fluid{" "}
                 <Code>clamp()</Code> size and a line height, so picking a step
                 picks all three. Always use a step — never a raw{" "}
@@ -27,19 +27,24 @@ const Typography = () => (
         <Block title="The scale">
             <div className="flex flex-col gap-6">
                 <TypeSpecimen
+                    className="text-hero"
+                    sample="Where effort becomes Understanding."
+                    usage="The home page hero headline only. Lora Regular, 44px → 96px."
+                />
+                <TypeSpecimen
                     className="text-display"
                     sample="Your teaching & learning tool"
-                    usage="Hero and page titles. One per page, at most. Poppins Bold, 40px → 64px."
+                    usage="Hero and page titles. One per page, at most. Lora Regular, 40px → 64px."
                 />
                 <TypeSpecimen
                     className="text-heading"
                     sample="Upcoming lessons"
-                    usage="Section headings within a page. Poppins Bold, 24px → 30px."
+                    usage="Section headings within a page. Lora Regular, 24px → 30px."
                 />
                 <TypeSpecimen
                     className="text-subheading"
                     sample="Workspace details"
-                    usage="Card titles, modal titles, sub-section headings. Poppins Bold, 18px → 22px."
+                    usage="Card titles, modal titles, sub-section headings. Lora Regular, 18px → 22px."
                 />
                 <TypeSpecimen
                     className="text-body"
@@ -61,15 +66,14 @@ const Typography = () => (
 
         <Block
             title="Families"
-            description="Three faces are loaded as @font-face from /public/fonts, plus Geist via next/font as the --font-sans fallback on <html>."
+            description="Three faces are loaded as @font-face from /public/fonts: Poppins Regular, Poppins Bold (as its own PoppinsBold family) and Lora Regular, plus Geist via next/font as the --font-sans fallback on <html>. There are no other weights or italics, so weight utilities and italic only make the browser fake them; reach for font-poppins-bold instead."
         >
             <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
                     <Code>font-poppins-bold</Code>
                     <p className="font-poppins-bold text-body text-foreground">
-                        Poppins Bold — carried by every heading step. Reach for the
-                        utility directly only when you need weight without a
-                        size change.
+                        Poppins Bold — for weight on body-sized text without a
+                        size change, and for codes that need a sans face.
                     </p>
                 </div>
                 <div className="flex flex-col gap-1">
@@ -80,11 +84,12 @@ const Typography = () => (
                     </p>
                 </div>
                 <div className="flex flex-col gap-1">
-                    <Code>font-montserrat</Code>
-                    <p className="font-montserrat text-body text-foreground-second">
-                        Montserrat Bold — reserved for the home page hero title
-                        and nowhere else. Everything else, headings included, is
-                        Poppins.
+                    <Code>font-lora</Code>
+                    <p className="font-lora text-body text-foreground">
+                        Lora — carried by every heading step, from{" "}
+                        <Code>text-hero</Code> down to{" "}
+                        <Code>text-subheading</Code>, and by the navbar
+                        wordmark. Registered at 400 only.
                     </p>
                 </div>
             </div>

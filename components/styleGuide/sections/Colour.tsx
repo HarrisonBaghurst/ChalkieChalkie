@@ -95,6 +95,14 @@ const Colour = () => (
                     token="--brand-foreground"
                     usage="= --background. Dark label for anything filled with --brand, and the initials colour on every identity swatch."
                 />
+                <Swatch
+                    token="--cta"
+                    usage="bg-cta. Fill of the hero's call-to-action button (Button variant cta), kept separate from the navbar's primary pill."
+                />
+                <Swatch
+                    token="--cta-foreground"
+                    usage="text-cta-foreground. Label on anything filled with --cta."
+                />
             </div>
         </Block>
 

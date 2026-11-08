@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const page = () => {
     return (
-        <div className="w-full h-dvh flex items-center justify-center bg-background dotted-paper">
+        <div className="w-full h-dvh flex items-center justify-center bg-background grid-paper">
             <SignIn
                 appearance={{
                     elements: {

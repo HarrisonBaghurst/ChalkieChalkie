@@ -6,9 +6,7 @@ import { Stroke } from "@/types/strokeTypes";
 import { toolCursorMap } from "@/types/toolTypes";
 import { RefObject, useEffect, useRef } from "react";
 
-const DOTTED_PAPER_BASE = 40;
-const DOTTED_PAPER_DOT_RADIUS = 1.5;
-const DOTTED_PAPER_COLOR = "#272724";
+const GRID_PAPER_BASE = 40;
 
 interface useCanvasRenderLoopProps {
     canvasRef: RefObject<HTMLCanvasElement | null>;
@@ -67,11 +65,11 @@ export const useCanvasRenderLoop = ({
             if (canvas.style.cursor !== cursor) canvas.style.cursor = cursor;
 
             if (canvasRef.current) {
-                const size = DOTTED_PAPER_BASE * zoom;
-                const dot = DOTTED_PAPER_DOT_RADIUS * zoom;
+                const size = GRID_PAPER_BASE * zoom;
                 canvas.style.backgroundPosition = `${offset.x}px ${offset.y}px`;
                 canvas.style.backgroundSize = `${size}px ${size}px`;
-                canvas.style.backgroundImage = `radial-gradient(${DOTTED_PAPER_COLOR} ${dot}px, transparent ${dot}px)`;
+                canvas.style.backgroundImage =
+                    "linear-gradient(to right, var(--paper-line) 1px, transparent 1px), linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px)";
             }
 
             requestAnimationFrame(render);

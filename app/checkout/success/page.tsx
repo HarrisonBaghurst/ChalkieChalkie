@@ -18,7 +18,7 @@ const CheckoutSuccess = async ({
     if (!isPlanId(plan)) notFound();
 
     return (
-        <div className="w-dvw h-dvh flex items-center justify-center overflow-hidden px-6 dotted-paper">
+        <div className="w-dvw h-dvh flex items-center justify-center overflow-hidden px-6 grid-paper">
             <div className="items-center flex flex-col gap-4 text-center">
                 <p className="text-display text-foreground">
                     Welcome to {PLAN_LABELS[plan]}

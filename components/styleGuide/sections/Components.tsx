@@ -172,12 +172,18 @@ const Components = () => {
         >
             <Block
                 title="Button"
-                description="Seven variants. default is the canonical primary action — white fill, dark label — and there should be at most one per view. secondary and outline are for supporting actions: outline is solid despite the name, filled at --card-background-hover so it lifts off a card without needing a border, and secondary sits below the card instead. ghost is for icon buttons and toolbar chrome, link for inline navigation."
+                description="Nine variants. default is the brand-blue action. primary is the cream pill — --foreground fill, dark label — used for the home page calls to action, and there should be at most one per view. cta is the hero's own call to action, filled with --cta and labelled in --cta-foreground, so it can differ from the navbar's primary pill. secondary and outline are for supporting actions: outline is solid despite the name, filled at --card-background-hover so it lifts off a card without needing a border, and secondary sits below the card instead. ghost is for icon buttons and toolbar chrome, link for inline navigation."
             >
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-wrap items-center gap-4">
                         <Item label="default">
                             <Button>Create workspace</Button>
+                        </Item>
+                        <Item label="primary">
+                            <Button variant="primary">Get started</Button>
+                        </Item>
+                        <Item label="cta">
+                            <Button variant="cta">Get started today</Button>
                         </Item>
                         <Item label="secondary">
                             <Button variant="secondary">Cancel</Button>

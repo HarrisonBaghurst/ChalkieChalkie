@@ -3,8 +3,15 @@
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { SignedIn } from "@clerk/nextjs";
+import { ChevronRight } from "lucide-react";
 
-const DashboardLinkButton = ({ className }: { className?: string }) => {
+const DashboardLinkButton = ({
+    className,
+    variant = "primary",
+}: {
+    className?: string;
+    variant?: "primary" | "cta";
+}) => {
     const router = useRouter();
 
     const handleClick = () => {
@@ -13,8 +20,14 @@ const DashboardLinkButton = ({ className }: { className?: string }) => {
 
     return (
         <SignedIn>
-            <Button size="lg" onClick={handleClick} className={className}>
-                Open Dashboard
+            <Button
+                size="lg"
+                variant={variant}
+                onClick={handleClick}
+                className={className}
+            >
+                Open dashboard
+                <ChevronRight />
             </Button>
         </SignedIn>
     );

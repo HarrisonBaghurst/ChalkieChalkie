@@ -1,7 +1,7 @@
 import { useOthers } from "@/hooks/realtime/hooks";
 import { RefObject, useEffect, useRef } from "react";
 import { CanvasState } from "@/types/canvasStateTypes";
-import { getFullName, getUserColour } from "@/lib/userColour";
+import { getFullName } from "@/lib/userColour";
 import RemoteCursor, { UserPill } from "@/components/RemoteCursor";
 
 const SELECTION_LABEL_GAP = 6;
@@ -54,8 +54,7 @@ const CursorLayer = ({ canvasStateRef }: CursorLayerProps) => {
 
     return (
         <>
-            {others.map(({ connectionId, id, presence, info }) => {
-                const colour = getUserColour({ id });
+            {others.map(({ connectionId, presence, info }) => {
                 const name = getFullName(info ?? {});
 
                 if (presence?.selection) {
@@ -78,10 +77,7 @@ const CursorLayer = ({ canvasStateRef }: CursorLayerProps) => {
                                 willChange: "transform",
                             }}
                         >
-                            <UserPill
-                                colour={colour}
-                                name={name}
-                            />
+                            <UserPill name={name} />
                         </div>
                     );
                 }
@@ -106,7 +102,7 @@ const CursorLayer = ({ canvasStateRef }: CursorLayerProps) => {
                             willChange: "transform",
                         }}
                     >
-                        <RemoteCursor colour={colour} name={name} />
+                        <RemoteCursor name={name} />
                     </div>
                 );
             })}

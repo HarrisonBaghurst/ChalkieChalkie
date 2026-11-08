@@ -40,7 +40,10 @@ export function renderInline(
             );
         } else if (boldText !== undefined) {
             nodes.push(
-                <strong key={key++} className="text-foreground">
+                <strong
+                    key={key++}
+                    className="font-poppins-bold font-normal text-foreground"
+                >
                     {boldText}
                 </strong>,
             );

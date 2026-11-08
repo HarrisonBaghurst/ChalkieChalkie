@@ -6,18 +6,24 @@
     font-family: "Poppins";
     src: url("/fonts/Poppins-Regular.ttf") format("truetype");
     font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
     font-family: "PoppinsBold";
     src: url("/fonts/Poppins-Bold.ttf") format("truetype");
     font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
-    font-family: "Montserrat";
-    src: url("/fonts/Montserrat-Bold.ttf") format("truetype");
+    font-family: "Lora";
+    src: url("/fonts/Lora-Regular.ttf") format("truetype");
     font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 :root {
@@ -33,10 +39,10 @@
        Accents:
          --arrow-color         decorative arrows / chevrons
        ──────────────────────────────────────────────────────────────────── */
-    --background: #121212;
+    --background: #0a0a0a;
     --background-second: #171717;
 
-    --foreground: hsl(0, 0%, 92%);
+    --foreground: hsl(40, 60%, 94%);
     --foreground-second: hsl(0, 2%, 80%);
     --foreground-third: hsl(0, 0%, 40%);
 
@@ -48,9 +54,14 @@
 
     --arrow-color: #7f7f7fff;
 
-    --brand: #639af3;
+    --paper-line: #272724;
+
+    --brand: #9f2917;
     --brand-light: #9cbdf1;
     --brand-foreground: var(--background);
+
+    --cta: #3e469a;
+    --cta-foreground: var(--foreground);
 
     --padding: 0.5rem;
 
@@ -123,7 +134,7 @@
 @theme inline {
     --font-poppins-bold: "PoppinsBold";
     --font-poppins-regular: "Poppins";
-    --font-montserrat: "Montserrat";
+    --font-lora: "Lora";
 
     --color-background: var(--background);
     --color-background-second: var(--background-second);
@@ -138,6 +149,9 @@
     --color-brand: var(--brand);
     --color-brand-light: var(--brand-light);
     --color-brand-foreground: var(--brand-foreground);
+
+    --color-cta: var(--cta);
+    --color-cta-foreground: var(--cta-foreground);
 
     --font-heading: var(--font-sans);
 
@@ -220,8 +234,15 @@
 }
 
 @layer components {
+    .text-hero {
+        font-family: "Lora";
+        font-weight: 400;
+        font-size: clamp(2.75rem, 1.5rem + 4vw, 6rem);
+        line-height: 0.95;
+    }
     .text-display {
-        font-family: "PoppinsBold";
+        font-family: "Lora";
+        font-weight: 400;
         font-size: clamp(
             2.5rem,
             2rem + 2vw,
@@ -230,12 +251,14 @@
         line-height: 0.9;
     }
     .text-heading {
-        font-family: "PoppinsBold";
+        font-family: "Lora";
+        font-weight: 400;
         font-size: clamp(1.5rem, 1.41rem + 0.38vw, 1.875rem); /* 24px → 30px */
         line-height: 1.1;
     }
     .text-subheading {
-        font-family: "PoppinsBold";
+        font-family: "Lora";
+        font-weight: 400;
         font-size: clamp(
             1.125rem,
             1.07rem + 0.26vw,
@@ -325,8 +348,10 @@
         );
     }
 
-    .dotted-paper {
-        background-image: radial-gradient(#272724 3px, transparent 3px);
+    .grid-paper {
+        background-image:
+            linear-gradient(to right, var(--paper-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
         background-size: 60px 60px;
     }
 
