@@ -17,6 +17,7 @@ type WorkspaceListsProps = {
     onChangeSearch: (search: string) => void;
     onChangeCollaboratorIds: (ids: string[]) => void;
     onClearFilters: () => void;
+    action?: React.ReactNode;
     friends: userInfo[];
     onWorkspaceUpdated: (
         workspace: Workspace,
@@ -35,6 +36,7 @@ const WorkspaceLists = ({
     onChangeSearch,
     onChangeCollaboratorIds,
     onClearFilters,
+    action,
     friends,
     onWorkspaceUpdated,
     onWorkspaceDeleted,
@@ -74,6 +76,7 @@ const WorkspaceLists = ({
             onChangeSearch={onChangeSearch}
             onChangeCollaboratorIds={onChangeCollaboratorIds}
             onClearFilters={onClearFilters}
+            action={action}
         />
     );
 

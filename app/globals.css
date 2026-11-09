@@ -44,10 +44,11 @@
 
     --foreground: hsl(40, 60%, 94%);
     --foreground-second: hsl(0, 2%, 80%);
-    --foreground-third: hsl(0, 0%, 40%);
+    --foreground-third: hsl(0, 0%, 60%);
 
     --card-background: hsl(0, 0%, 12%);
     --card-background-hover: hsl(0, 0%, 17%);
+    --selected: hsl(0, 0%, 10%);
     --card-shadow: hsl(0, 0, 12%);
     --card-child-background: hsl(0, 1%, 37%);
     --card-child-shadow: hsl(0, 0, 20%);
@@ -145,6 +146,7 @@
 
     --color-card-background: var(--card-background);
     --color-card-background-hover: var(--card-background-hover);
+    --color-selected: var(--selected);
 
     --color-brand: var(--brand);
     --color-brand-light: var(--brand-light);
@@ -488,7 +490,7 @@
        Firefox overscroll area) to the frame colour rather than the darker
        site-wide --background. Scoped via :has() so the global bg is untouched. */
     body:has(.dashboard-root) {
-        background: var(--card-background);
+        background: var(--background);
     }
     /* Below lg the content column runs edge-to-edge, so none of that frame
        colour is on screen — overscrolling into it would flash a surface the

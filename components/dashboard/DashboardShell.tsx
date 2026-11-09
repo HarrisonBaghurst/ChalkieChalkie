@@ -62,7 +62,6 @@ const DashboardShell = ({
                         className={cn(
                             "w-full min-w-0 min-h-dvh flex flex-col bg-background",
                             "px-4 pt-[calc(2.5rem+4svh+2rem)] gap-6 pb-safe [--safe-pb:6rem]",
-                            "md:m-2 md:min-h-[calc(100dvh-1rem)] md:rounded-xl",
                             "md:px-[2.5dvw] md:pt-[2.5dvw] md:gap-[2.5dvw] md:[--safe-pb:2.5dvw]",
                             "md:transition-[margin-left]",
                             byCollapseState(
@@ -72,7 +71,7 @@ const DashboardShell = ({
                                 "md:ml-17 lg:ml-75",
                             ),
                             overlay &&
-                                "relative overflow-hidden max-h-dvh md:max-h-[calc(100dvh-1rem)]",
+                                "relative overflow-hidden max-h-dvh",
                         )}
                     >
                         <PageCrumbs

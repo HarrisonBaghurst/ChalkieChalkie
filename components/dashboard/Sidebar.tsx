@@ -1,40 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UserButton, useUser } from "@clerk/nextjs";
+import { useUser } from "@clerk/nextjs";
+import {
+    ChevronDown,
+    GraduationCap,
+    Library,
+    LucideIcon,
+    Settings,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUserRole } from "@/hooks/useUserRole";
-import { useActionHighlight } from "@/hooks/useActionHighlight";
-import {
-    ACTION_HIGHLIGHT_CLASS,
-    resolveDashboardAction,
-} from "@/lib/dashboardActions";
 import {
     byCollapseState,
     CollapseState,
     useSidebarCollapse,
 } from "./sidebarCollapse";
-import { userInfo, UserRole, Workspace } from "@/types/userTypes";
-import { LinkSummary } from "@/types/linkTypes";
+import { UserRole } from "@/types/userTypes";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import Skeleton from "@/components/ui/Skeleton";
-import UserAvatar from "@/components/UserAvatar";
 import {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
 } from "@/components/ui/tooltip";
-import WorkspaceModal from "./WorkspaceModal";
-import LinkCodeDialog from "./connections/LinkCodeDialog";
 
 type SidebarItem = {
     text: string;
-    icon: string;
-    iconDark?: string;
+    icon: LucideIcon;
     status: boolean;
     badge?: string;
     link?: string | null;
@@ -42,10 +36,13 @@ type SidebarItem = {
 };
 
 const navItemClass =
-    "flex gap-3 items-center radius-tag border border-transparent px-2 py-2 transition-colors";
+    "flex gap-3 items-center radius-control px-2 py-2 text-foreground-second transition-colors";
 
 const navItemEnabledClass =
-    "bg-accent text-foreground-second font-poppins-bold cursor-pointer hover:bg-foreground-third/35";
+    "cursor-pointer hover:bg-foreground/3 hover:text-foreground";
+
+const navItemActiveClass =
+    "bg-selected text-foreground font-poppins-bold cursor-pointer";
 
 const railRowClass = (collapsed: CollapseState) =>
     byCollapseState(
@@ -53,22 +50,6 @@ const railRowClass = (collapsed: CollapseState) =>
         "w-9 px-0 justify-center",
         "",
         "w-9 px-0 justify-center lg:w-auto lg:px-2 lg:justify-start",
-    );
-
-const railIdentityClass = (collapsed: CollapseState) =>
-    byCollapseState(
-        collapsed,
-        "w-9 justify-center",
-        "",
-        "w-9 justify-center lg:w-auto lg:justify-start",
-    );
-
-const railButtonClass = (collapsed: CollapseState) =>
-    byCollapseState(
-        collapsed,
-        "w-9 px-0 justify-center",
-        "w-full px-2 justify-start",
-        "w-9 px-0 justify-center lg:w-full lg:px-2 lg:justify-start",
     );
 
 const panelOnlyClass = (collapsed: CollapseState) =>
@@ -80,15 +61,13 @@ const railTooltipClass = (collapsed: CollapseState) =>
 const RailTooltip = ({
     label,
     collapsed,
-    open,
     children,
 }: {
     label: string;
     collapsed: CollapseState;
-    open?: boolean;
     children: React.ReactElement;
 }) => (
-    <Tooltip open={open || undefined}>
+    <Tooltip>
         <TooltipTrigger asChild>{children}</TooltipTrigger>
         <TooltipContent side="right" className={railTooltipClass(collapsed)}>
             {label}
@@ -96,89 +75,69 @@ const RailTooltip = ({
     </Tooltip>
 );
 
-const SectionHeading = ({
-    label,
+const Divider = () => <div className="mx-4 border-t border-foreground/15" />;
+
+const Section = ({
+    title,
     collapsed,
+    children,
 }: {
-    label: string;
+    title: string;
     collapsed: CollapseState;
+    children: React.ReactNode;
 }) => (
-    <div
-        className={cn("flex gap-3 items-center px-2", railRowClass(collapsed))}
-    >
-        <p className="text-caption text-foreground-third text-nowrap">
-            {label}
-        </p>
-        <div
+    <div className="flex flex-col gap-2 px-4 py-4">
+        <p
             className={cn(
-                "h-px grow bg-foreground-third/50",
+                "px-2 text-caption text-foreground-third text-nowrap",
                 panelOnlyClass(collapsed),
             )}
-        />
+        >
+            {title}
+        </p>
+        <div className="flex flex-col gap-1">{children}</div>
     </div>
 );
 
 type SidebarProps = {
-    friends?: userInfo[];
-    onCreated?: (workspace: Workspace, collaborators: userInfo[]) => void;
-    onLinked?: (link: LinkSummary) => void;
     role?: UserRole;
 };
 
-const Sidebar = ({
-    friends = [],
-    onCreated,
-    onLinked,
-    role: serverRole,
-}: SidebarProps) => {
-    const { user, isLoaded } = useUser();
+const Sidebar = ({ role: serverRole }: SidebarProps) => {
+    const { isLoaded } = useUser();
     const pathname = usePathname();
     const clientRole = useUserRole();
     const { collapsed, toggle } = useSidebarCollapse();
-    const [createOpen, setCreateOpen] = useState(false);
-    const [linkOpen, setLinkOpen] = useState(false);
 
     const role = serverRole ?? clientRole;
     const roleKnown = !!serverRole || isLoaded;
 
-    const action = roleKnown ? resolveDashboardAction(pathname, role) : null;
-    const actionReady =
-        action?.id === "create-workspace" ? !!onCreated : !!onLinked;
-    const highlighted = useActionHighlight(action?.id);
-
     const connectionsLabel = role === "student" ? "Tutors" : "Students";
 
-    const menu: SidebarItem[] = [
+    const navigation: SidebarItem[] = [
         {
             text: "Dashboard",
-            icon: "/icons/library.svg",
-            iconDark: "/icons/library-dark.svg",
+            icon: Library,
             status: true,
             link: "/dashboard",
             active: pathname === "/dashboard",
         },
         {
             text: connectionsLabel,
-            icon: "/icons/graduation-cap.svg",
-            iconDark: "/icons/graduation-cap-dark.svg",
+            icon: GraduationCap,
             status: roleKnown && role !== "admin",
             link: "/dashboard/connections",
             active: pathname === "/dashboard/connections",
         },
+    ];
+
+    const account: SidebarItem[] = [
         {
             text: "Settings",
-            icon: "/icons/settings.svg",
-            iconDark: "/icons/settings-dark.svg",
+            icon: Settings,
             status: true,
             link: "/dashboard/settings",
             active: pathname === "/dashboard/settings",
-        },
-        {
-            text: "Messages",
-            icon: "/icons/message-square-text.svg",
-            iconDark: "/icons/message-square-text-dark.svg",
-            status: false,
-            badge: "Upcoming",
         },
     ];
 
@@ -187,24 +146,20 @@ const Sidebar = ({
             <>
                 <div
                     className={cn(
-                        "flex gap-3 items-center",
+                        "px-1.5 flex gap-2.5 items-center",
                         !item.status && !item.active && "opacity-25",
                     )}
                 >
-                    <div className="relative w-5 h-5 shrink-0">
-                        <Image
-                            src={
-                                item.active && item.iconDark
-                                    ? item.iconDark
-                                    : item.icon
-                            }
-                            alt={item.text}
-                            fill
-                        />
-                    </div>
+                    <item.icon
+                        aria-hidden
+                        className="size-5 shrink-0 text-foreground-third"
+                    />
                     <p
                         className={cn(
                             "text-small text-nowrap",
+                            item.active
+                                ? "text-foreground"
+                                : "text-foreground-third",
                             panelOnlyClass(collapsed),
                         )}
                     >
@@ -233,15 +188,19 @@ const Sidebar = ({
             navItemClass,
             railRowClass(collapsed),
             item.active
-                ? "bg-foreground text-background! font-poppins-bold cursor-pointer"
+                ? navItemActiveClass
                 : item.status
                   ? navItemEnabledClass
-                  : "bg-accent text-foreground-second cursor-not-allowed",
+                  : "cursor-not-allowed",
         );
 
         const row =
             item.link && item.status ? (
-                <Link href={item.link} className={className}>
+                <Link
+                    href={item.link}
+                    aria-current={item.active ? "page" : undefined}
+                    className={className}
+                >
                     {content}
                 </Link>
             ) : (
@@ -259,184 +218,44 @@ const Sidebar = ({
         );
     };
 
-    const actionControl = !roleKnown ? (
-        <Skeleton className="h-9 radius-control" />
-    ) : action && actionReady ? (
-        <RailTooltip
-            collapsed={collapsed}
-            label={action.label}
-            open={highlighted}
-        >
-            <Button
-                variant="outline"
-                aria-label={action.label}
-                onClick={() =>
-                    action.id === "create-workspace"
-                        ? setCreateOpen(true)
-                        : setLinkOpen(true)
-                }
-                className={cn(
-                    "gap-3 py-2 text-small",
-                    railButtonClass(collapsed),
-                    highlighted && ACTION_HIGHLIGHT_CLASS,
-                )}
-            >
-                <Image src={action.icon} alt="" width={20} height={20} />
-                <span className={cn("text-nowrap", panelOnlyClass(collapsed))}>
-                    {action.label}
-                </span>
-            </Button>
-        </RailTooltip>
-    ) : null;
-
     return (
         <div
             className={cn(
-                "bg-card-background h-dvh p-4 flex flex-col justify-between fixed overflow-hidden transition-[width]",
+                "fixed z-50 h-dvh transition-[width]",
                 byCollapseState(collapsed, "w-17", "w-75", "w-17 lg:w-75"),
             )}
         >
-            <div className="flex flex-col gap-8">
-                <div
-                    className={cn(
-                        "flex gap-4 items-center",
-                        railIdentityClass(collapsed),
-                    )}
-                >
-                    {isLoaded && user ? (
-                        <div className="relative size-10 shrink-0">
-                            <UserAvatar
-                                user={{
-                                    id: user.id,
-                                    firstName: user.firstName,
-                                    lastName: user.lastName,
-                                    email:
-                                        user.primaryEmailAddress
-                                            ?.emailAddress ?? null,
-                                }}
-                                size="lg"
-                                className="absolute inset-0 size-10"
-                            />
-                            <UserButton
-                                appearance={{
-                                    elements: {
-                                        rootBox: "absolute inset-0 z-10",
-                                        avatarBox:
-                                            "!w-10 !h-10 !rounded-sm opacity-0",
-                                    },
-                                }}
-                            />
-                        </div>
-                    ) : (
-                        <Skeleton className="w-10 h-10 rounded-sm" />
-                    )}
-                    <div
+            <div className="bg-background border-r border-foreground/15 h-full w-full flex flex-col overflow-hidden">
+                <div className="flex items-center h-17 shrink-0 px-6">
+                    <Link
+                        href="/"
                         className={cn(
-                            "font-poppins-bold flex-col leading-tight",
-                            byCollapseState(
-                                collapsed,
-                                "hidden",
-                                "flex",
-                                "hidden lg:flex",
-                            ),
+                            "text-subheading text-foreground text-nowrap",
+                            panelOnlyClass(collapsed),
                         )}
                     >
-                        <p className="text-caption text-foreground-second text-nowrap">
-                            {user?.firstName ? `${user.firstName}'s` : "Your"}
-                        </p>
-                        <div className="flex gap-2 items-center">
-                            <p className="text-nowrap">Chalkie Chalkie</p>
-                        </div>
-                    </div>
+                        Chalkie Chalkie
+                    </Link>
                 </div>
-                <div className="flex flex-col gap-4">
-                    <SectionHeading label="Menu" collapsed={collapsed} />
-                    <div className="flex flex-col gap-2">
-                        {menu.map((item, i) => renderItem(item, i))}
-                    </div>
+                <Divider />
+                <Section title="Navigation" collapsed={collapsed}>
+                    {navigation.map((item, i) => renderItem(item, i))}
+                </Section>
+                <div className="mt-auto">
+                    <Divider />
+                    <Section title="Account" collapsed={collapsed}>
+                        {account.map((item, i) => renderItem(item, i))}
+                    </Section>
                 </div>
-                {actionControl && (
-                    <div className="flex flex-col gap-4">
-                        <SectionHeading label="Actions" collapsed={collapsed} />
-                        {actionControl}
-                    </div>
-                )}
-            </div>
-            <div className="flex flex-col gap-8">
-                <div className="flex flex-col gap-2">
-                    <RailTooltip collapsed={collapsed} label="Expand">
-                        <button
-                            type="button"
-                            onClick={toggle}
-                            aria-label="Toggle sidebar"
-                            className={cn(
-                                navItemClass,
-                                navItemEnabledClass,
-                                railRowClass(collapsed),
-                            )}
-                        >
-                            <div
-                                className={cn(
-                                    "relative w-5 h-5 shrink-0 transition-transform",
-                                    byCollapseState(
-                                        collapsed,
-                                        "-rotate-90",
-                                        "rotate-90",
-                                        "-rotate-90 lg:rotate-90",
-                                    ),
-                                )}
-                            >
-                                <Image
-                                    src="/icons/chevron-down.svg"
-                                    alt=""
-                                    fill
-                                />
-                            </div>
-                            <p
-                                className={cn(
-                                    "text-small text-nowrap",
-                                    panelOnlyClass(collapsed),
-                                )}
-                            >
-                                Collapse
-                            </p>
-                        </button>
-                    </RailTooltip>
-                    <RailTooltip collapsed={collapsed} label="Return Home">
-                        <Link
-                            href="/"
-                            className={cn(
-                                navItemClass,
-                                navItemEnabledClass,
-                                railRowClass(collapsed),
-                            )}
-                        >
-                            <div className="relative w-5 h-5 shrink-0">
-                                <Image
-                                    src="/icons/house.svg"
-                                    alt="Return Home"
-                                    fill
-                                />
-                            </div>
-                            <p
-                                className={cn(
-                                    "text-small text-nowrap",
-                                    panelOnlyClass(collapsed),
-                                )}
-                            >
-                                Return home
-                            </p>
-                        </Link>
-                    </RailTooltip>
-                </div>
+                <Divider />
                 <div
                     className={cn(
-                        "w-full flex",
+                        "flex px-4 py-4",
                         byCollapseState(
                             collapsed,
-                            "justify-end",
+                            "justify-center",
                             "justify-between",
-                            "justify-end lg:justify-between",
+                            "justify-center lg:justify-between",
                         ),
                     )}
                 >
@@ -453,24 +272,25 @@ const Sidebar = ({
                     </p>
                 </div>
             </div>
-            {action?.id === "create-workspace" && (
-                <WorkspaceModal
-                    open={createOpen}
-                    mode={{ kind: "create" }}
-                    friends={friends}
-                    onClose={() => setCreateOpen(false)}
-                    onSubmitted={onCreated ?? (() => {})}
-                    onDeleted={() => {}}
+            <button
+                type="button"
+                onClick={toggle}
+                aria-label="Toggle sidebar"
+                className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-4 h-12 rounded-full border border-foreground/15 bg-background cursor-pointer transition-colors hover:bg-card-background-hover"
+            >
+                <ChevronDown
+                    aria-hidden
+                    className={cn(
+                        "size-3 shrink-0 text-foreground-third transition-transform",
+                        byCollapseState(
+                            collapsed,
+                            "-rotate-90",
+                            "rotate-90",
+                            "-rotate-90 lg:rotate-90",
+                        ),
+                    )}
                 />
-            )}
-            {action?.id === "add-link" && (
-                <LinkCodeDialog
-                    open={linkOpen}
-                    role={role === "student" ? "student" : "tutor"}
-                    onClose={() => setLinkOpen(false)}
-                    onLinked={onLinked ?? (() => {})}
-                />
-            )}
+            </button>
         </div>
     );
 };

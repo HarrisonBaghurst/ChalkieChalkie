@@ -1,5 +1,6 @@
 "use client";
 
+import { ReactNode } from "react";
 import Filters from "./Filters";
 import DensityMenu from "./DensityMenu";
 import FiltersSheet from "./mobile/FiltersSheet";
@@ -21,6 +22,7 @@ type WorkspaceControlsProps = {
     onChangeSearch: (search: string) => void;
     onChangeCollaboratorIds: (ids: string[]) => void;
     onClearFilters: () => void;
+    action?: ReactNode;
 };
 
 const WorkspaceControls = ({
@@ -33,6 +35,7 @@ const WorkspaceControls = ({
     onChangeSearch,
     onChangeCollaboratorIds,
     onClearFilters,
+    action,
 }: WorkspaceControlsProps) => {
     return (
         <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-4">
@@ -90,6 +93,7 @@ const WorkspaceControls = ({
                         Clear filters
                     </button>
                     <DensityMenu />
+                    {action}
                 </div>
             </div>
         </div>

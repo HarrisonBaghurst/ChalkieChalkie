@@ -18,6 +18,7 @@ import GettingStarted, { GettingStartedTakeover } from "../GettingStarted";
 import ConnectionsList from "../mobile/ConnectionsList";
 import ConnectionsSkeleton from "../skeletons/ConnectionsSkeleton";
 import ConnectionsTable from "./ConnectionsTable";
+import PageAction from "../PageAction";
 
 type ConnectionsClientProps = {
     // Server-resolved, so the heading doesn't flash before Clerk hydrates.
@@ -212,7 +213,7 @@ const ConnectionsClient = ({
                 initialCollapsed={sidebarCollapsed}
                 initialDensity={tableDensity}
                 sidebar={
-                    <Sidebar role={serverRole} onLinked={handleLinked} />
+                    <Sidebar role={serverRole} />
                 }
                 bottomBar={
                     <TabBar role={serverRole} onLinked={handleLinked} />
@@ -284,6 +285,14 @@ const ConnectionsClient = ({
                                     role === "tutor"
                                         ? handleToggleActive
                                         : undefined
+                                }
+                                toolbar={
+                                    <div className="flex items-center justify-end">
+                                        <PageAction
+                                            role={serverRole}
+                                            onLinked={handleLinked}
+                                        />
+                                    </div>
                                 }
                             />
                         </div>

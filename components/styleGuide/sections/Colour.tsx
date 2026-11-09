@@ -59,6 +59,10 @@ const Colour = () => (
                     token="--card-background-hover"
                     usage="The brighten-on-hover state for anything filled with --card-background, and the resting fill of a solid outline button sitting on one."
                 />
+                <Swatch
+                    token="--selected"
+                    usage="The fill of the current item in a navigation list, such as the active Sidebar row. Sits just above --background so the selection reads without glowing."
+                />
             </div>
         </Block>
 

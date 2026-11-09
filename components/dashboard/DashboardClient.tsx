@@ -24,6 +24,7 @@ import {
     type EntitlementsState,
 } from "@/hooks/useEntitlements";
 import { useNow } from "@/hooks/useNow";
+import PageAction from "./PageAction";
 import Sidebar from "./Sidebar";
 import TabBar from "./mobile/TabBar";
 import DashboardShell from "./DashboardShell";
@@ -298,11 +299,7 @@ const DashboardClient = ({
             initialCollapsed={sidebarCollapsed}
             initialDensity={tableDensity}
             sidebar={
-                <Sidebar
-                    friends={friends}
-                    onCreated={handleCreated}
-                    role={serverRole}
-                />
+                <Sidebar role={serverRole} />
             }
             bottomBar={
                 <TabBar
@@ -357,6 +354,13 @@ const DashboardClient = ({
                         }
                         onClearFilters={() =>
                             setFilters(EMPTY_DASHBOARD_FILTERS)
+                        }
+                        action={
+                            <PageAction
+                                friends={friends}
+                                onCreated={handleCreated}
+                                role={serverRole}
+                            />
                         }
                         friends={friends}
                         onWorkspaceUpdated={handleUpdated}
