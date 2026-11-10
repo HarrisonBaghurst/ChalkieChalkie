@@ -36,7 +36,7 @@ type SidebarItem = {
 };
 
 const navItemClass =
-    "flex gap-3 items-center rounded-sm px-2 py-2 text-foreground-second transition-colors";
+    "flex gap-3 items-center radius-tag px-2 py-2 text-foreground-second transition-colors";
 
 const navItemEnabledClass =
     "cursor-pointer hover:bg-foreground/3 hover:text-foreground";

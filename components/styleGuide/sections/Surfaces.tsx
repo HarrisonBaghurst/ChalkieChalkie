@@ -17,22 +17,24 @@ const Surfaces = () => (
     >
         <Block
             title="Rounding tiers"
-            description="Prefer these over raw rounded-* utilities. rounded-full is still used directly for genuinely circular things (avatars, dots, the spinner)."
+            description="Prefer these over raw rounded-* utilities. rounded-full is still used directly for genuinely circular things (avatars, dots, the spinner). Shape follows role: a control that does something is a Button, and every Button is a pill or circle; a control you navigate with or pick from is a rounded rectangle on these tiers."
         >
             <Grid cols={3}>
                 <div className="flex flex-col gap-2">
                     <div className="radius-tag h-20 w-full bg-card-background-hover" />
                     <Code>.radius-tag</Code>
                     <Caption>
-                        8px — tags, chips, thumbnails, menu items, avatars that
-                        aren&apos;t circular.
+                        8px — tags, chips, thumbnails, avatars that aren&apos;t
+                        circular, and items nested in a container: sidebar nav
+                        rows, tab triggers, menu and select items.
                     </Caption>
                 </div>
                 <div className="flex flex-col gap-2">
                     <div className="radius-control h-20 w-full bg-card-background-hover" />
                     <Code>.radius-control</Code>
                     <Caption>
-                        10px — buttons, inputs, dropdowns, toolbar buttons.
+                        10px — inputs, select and menu triggers, dropdown menus,
+                        popovers. Never buttons — those are pills.
                     </Caption>
                 </div>
                 <div className="flex flex-col gap-2">

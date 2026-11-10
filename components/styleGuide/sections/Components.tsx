@@ -172,7 +172,7 @@ const Components = () => {
         >
             <Block
                 title="Button"
-                description="Nine variants. default is the brand-blue action. primary is the cream pill — --foreground fill, dark label — used for the home page calls to action, and there should be at most one per view. cta is the hero's own call to action, filled with --cta and labelled in --cta-foreground, so it can differ from the navbar's primary pill. secondary and outline are for supporting actions: outline is solid despite the name, filled at --card-background-hover so it lifts off a card without needing a border, and secondary sits below the card instead. ghost is for icon buttons and toolbar chrome, link for inline navigation."
+                description="Nine variants. default is the brand-blue action. primary is the cream pill — --foreground fill, dark label — used for the home page calls to action, and there should be at most one per view. cta is the hero's own call to action, filled with --cta and labelled in --cta-foreground, so it can differ from the navbar's primary pill. secondary and outline are for supporting actions: outline is solid despite the name, filled at --card-background-hover so it lifts off a card without needing a border, and secondary sits below the card instead. ghost is for icon buttons and toolbar chrome, link for inline navigation. Every variant and size is a pill, and the icon sizes are circles: shape marks a Button as an action, so a trigger that opens a menu or picks a value is a rounded rectangle instead."
             >
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-wrap items-center gap-4">

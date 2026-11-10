@@ -6,9 +6,9 @@ import DensityMenu from "./DensityMenu";
 import FiltersSheet from "./mobile/FiltersSheet";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { userInfo } from "@/types/userTypes";
 import { DashboardFilterState } from "@/lib/dashboardFilters";
-import { cn } from "@/lib/utils";
 
 export type TabId = "upcoming" | "previous" | "all";
 
@@ -79,19 +79,14 @@ const WorkspaceControls = ({
                         selectedIds={filters.collaboratorIds}
                         onChange={onChangeCollaboratorIds}
                     />
-                    <button
-                        type="button"
+                    <Button
+                        variant="outline"
                         onClick={onClearFilters}
                         disabled={!hasActiveFilters}
-                        className={cn(
-                            "control-surface py-2 px-3 text-small whitespace-nowrap cursor-pointer",
-                            hasActiveFilters
-                                ? "text-foreground hover:bg-card-background-hover"
-                                : "text-foreground-third cursor-not-allowed opacity-60",
-                        )}
+                        className="px-3 py-2 text-small"
                     >
                         Clear filters
-                    </button>
+                    </Button>
                     <DensityMenu />
                     {action}
                 </div>
