@@ -33,6 +33,7 @@ import GettingStarted, { GettingStartedTakeover } from "./GettingStarted";
 import Next from "./Next";
 import Usage from "./Usage";
 import WorkspaceLists from "./WorkspaceLists";
+import { digitSlotsFor } from "./FixedDigits";
 import DashboardSkeleton from "./skeletons/DashboardSkeleton";
 
 type DashboardClientProps = {
@@ -346,6 +347,9 @@ const DashboardClient = ({
                         collaborators={collaborators}
                         filters={filters}
                         hasActiveFilters={activeFilters}
+                        countSlots={digitSlotsFor(
+                            upcomingAll.length + previousAll.length,
+                        )}
                         onChangeSearch={(search) =>
                             setFilters((f) => ({ ...f, search }))
                         }

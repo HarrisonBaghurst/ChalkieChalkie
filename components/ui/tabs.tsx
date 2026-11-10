@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Tabs as TabsPrimitive } from "radix-ui";
+import { motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -12,21 +13,46 @@ import { cn } from "@/lib/utils";
     with the type scale. Radix supplies the arrow-key roving focus the old
     button row never had. */
 
+type TabsContextValue = {
+    activeValue: string | undefined;
+    indicatorId: string;
+};
+
+const TabsContext = React.createContext<TabsContextValue | null>(null);
+
 function Tabs({
     className,
     orientation = "horizontal",
+    value,
+    defaultValue,
+    onValueChange,
     ...props
 }: React.ComponentProps<typeof TabsPrimitive.Root>) {
+    const [uncontrolledValue, setUncontrolledValue] =
+        React.useState(defaultValue);
+    const indicatorId = React.useId();
+    const activeValue = value ?? uncontrolledValue;
+
+    const handleValueChange = (next: string) => {
+        setUncontrolledValue(next);
+        onValueChange?.(next);
+    };
+
     return (
-        <TabsPrimitive.Root
-            data-slot="tabs"
-            data-orientation={orientation}
-            className={cn(
-                "group/tabs flex gap-2 data-horizontal:flex-col",
-                className,
-            )}
-            {...props}
-        />
+        <TabsContext.Provider value={{ activeValue, indicatorId }}>
+            <TabsPrimitive.Root
+                data-slot="tabs"
+                data-orientation={orientation}
+                value={value}
+                defaultValue={defaultValue}
+                onValueChange={handleValueChange}
+                className={cn(
+                    "group/tabs flex gap-2 data-horizontal:flex-col",
+                    className,
+                )}
+                {...props}
+            />
+        </TabsContext.Provider>
     );
 }
 
@@ -63,19 +89,39 @@ function TabsList({
 
 function TabsTrigger({
     className,
+    value,
+    children,
     ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+    const context = React.useContext(TabsContext);
+    const reduceMotion = useReducedMotion();
+    const active = context?.activeValue === value;
+
     return (
         <TabsPrimitive.Trigger
             data-slot="tabs-trigger"
             className={cn(
-                "relative inline-flex flex-1 cursor-pointer items-center justify-center gap-2 radius-tag border border-transparent px-3 py-1.5 text-small whitespace-nowrap text-foreground-third transition-colors group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground-second focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-40 data-active:bg-foreground-third/30 data-active:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-                "group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+                "relative isolate inline-flex flex-1 cursor-pointer items-center justify-center gap-2 radius-tag border border-transparent px-3 py-1.5 text-small whitespace-nowrap text-foreground-third transition-colors group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground-second focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-40 data-active:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
                 "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
                 className,
             )}
+            value={value}
             {...props}
-        />
+        >
+            {active && context && (
+                <motion.span
+                    layoutId={context.indicatorId}
+                    aria-hidden
+                    transition={
+                        reduceMotion
+                            ? { duration: 0 }
+                            : { type: "tween", duration: 0.2, ease: "easeOut" }
+                    }
+                    className="absolute -inset-px -z-10 radius-tag bg-foreground-third/30 group-data-[variant=line]/tabs-list:hidden"
+                />
+            )}
+            {children}
+        </TabsPrimitive.Trigger>
     );
 }
 

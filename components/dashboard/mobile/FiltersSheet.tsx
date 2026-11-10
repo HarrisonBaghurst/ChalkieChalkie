@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { SlidersHorizontalIcon } from "lucide-react";
 import { userInfo } from "@/types/userTypes";
 import { cn } from "@/lib/utils";
+import { TOOLBAR_CONTROL_HEIGHT } from "../toolbarControl";
 import {
     Sheet,
     SheetBody,
@@ -51,7 +52,10 @@ const FiltersSheet = ({
             <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="control-surface flex w-full items-center justify-between gap-2 px-3 py-2 text-small text-foreground-second active:bg-card-background-hover"
+                className={cn(
+                    "control-surface flex w-full items-center justify-between gap-2 px-3 py-2 text-small text-foreground-second active:bg-card-background-hover",
+                    TOOLBAR_CONTROL_HEIGHT,
+                )}
             >
                 <span className="flex items-center gap-2">
                     <SlidersHorizontalIcon className="size-4 text-foreground-third" />

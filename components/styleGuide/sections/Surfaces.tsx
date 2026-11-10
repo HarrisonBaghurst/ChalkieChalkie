@@ -152,7 +152,7 @@ const Surfaces = () => (
 
         <Block
             title="Motion"
-            description="Motion is quiet and functional. Colour transitions are 150ms, surface changes 200ms; Radix primitives bring their own 100ms open/close fade and zoom."
+            description="Motion is quiet and functional. Colour transitions are 150ms, surface changes 200ms; Radix primitives bring their own 100ms open/close fade and zoom. Movement uses motion/react as a 200ms easeOut tween — the sliding Tabs highlight, and controls that grow in and out of a toolbar — and drops to duration 0 under useReducedMotion."
         >
             <div className="flex flex-col gap-6">
                 <Grid cols={3}>

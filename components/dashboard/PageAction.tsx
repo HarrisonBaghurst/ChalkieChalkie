@@ -15,6 +15,7 @@ import { LinkSummary } from "@/types/linkTypes";
 import { Button } from "@/components/ui/button";
 import WorkspaceModal from "./WorkspaceModal";
 import LinkCodeDialog from "./connections/LinkCodeDialog";
+import { TOOLBAR_CONTROL_HEIGHT } from "./toolbarControl";
 
 type PageActionProps = {
     friends?: userInfo[];
@@ -47,19 +48,20 @@ const PageAction = ({
     return (
         <>
             <Button
-                variant="primary"
+                variant="cta"
                 onClick={() =>
                     action.id === "create-workspace"
                         ? setCreateOpen(true)
                         : setLinkOpen(true)
                 }
                 className={cn(
-                    "gap-2 py-2 px-3 text-small whitespace-nowrap",
+                    "gap-2 py-2 px-5 text-small whitespace-nowrap",
+                    TOOLBAR_CONTROL_HEIGHT,
                     highlighted && ACTION_HIGHLIGHT_CLASS,
                     className,
                 )}
             >
-                <Image src={action.iconDark} alt="" width={18} height={18} />
+                <Image src={action.icon} alt="" width={18} height={18} />
                 {action.label}
             </Button>
             {action.id === "create-workspace" && (

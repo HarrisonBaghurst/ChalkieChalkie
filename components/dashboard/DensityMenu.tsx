@@ -20,6 +20,8 @@ import {
     TableDensity,
     useTableDensity,
 } from "./tableDensity";
+import { TOOLBAR_CONTROL_HEIGHT } from "./toolbarControl";
+import { cn } from "@/lib/utils";
 
 const DensityMenu = () => {
     const { density, setDensity } = useTableDensity();
@@ -32,7 +34,10 @@ const DensityMenu = () => {
                         aria-label="Row height"
                         // px/py rather than a size-*, so the box matches the
                         // text controls beside it exactly.
-                        className="control-surface px-2.5 py-2 text-small text-foreground cursor-pointer outline-none hover:bg-card-background-hover focus-visible:ring-3 focus-visible:ring-ring/50"
+                        className={cn(
+                            "control-surface flex items-center px-2.5 py-2 text-small text-foreground cursor-pointer outline-none hover:bg-card-background-hover focus-visible:ring-3 focus-visible:ring-ring/50",
+                            TOOLBAR_CONTROL_HEIGHT,
+                        )}
                     >
                         <Rows3Icon className="size-4 align-middle" />
                     </DropdownMenuTrigger>

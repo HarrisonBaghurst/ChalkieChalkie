@@ -14,6 +14,7 @@ type WorkspaceListsProps = {
     collaborators: userInfo[];
     filters: DashboardFilterState;
     hasActiveFilters: boolean;
+    countSlots: number;
     onChangeSearch: (search: string) => void;
     onChangeCollaboratorIds: (ids: string[]) => void;
     onClearFilters: () => void;
@@ -33,6 +34,7 @@ const WorkspaceLists = ({
     collaborators,
     filters,
     hasActiveFilters,
+    countSlots,
     onChangeSearch,
     onChangeCollaboratorIds,
     onClearFilters,
@@ -73,6 +75,7 @@ const WorkspaceLists = ({
             collaborators={collaborators}
             filters={filters}
             hasActiveFilters={hasActiveFilters}
+            countSlots={countSlots}
             onChangeSearch={onChangeSearch}
             onChangeCollaboratorIds={onChangeCollaboratorIds}
             onClearFilters={onClearFilters}

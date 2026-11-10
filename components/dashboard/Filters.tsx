@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { userInfo } from "@/types/userTypes";
 import { cn } from "@/lib/utils";
+import { TOOLBAR_CONTROL_HEIGHT } from "./toolbarControl";
+import FixedDigits, { digitSlotsFor } from "./FixedDigits";
 import {
     Popover,
     PopoverContent,
@@ -31,11 +33,7 @@ const Filters = ({ collaborators, selectedIds, onChange }: FiltersProps) => {
 
     const disabled = collaborators.length === 0;
 
-    const label = disabled
-        ? "No members yet"
-        : selectedIds.length === 0
-          ? "Members"
-          : `${selectedIds.length} member${selectedIds.length === 1 ? "" : "s"} selected`;
+    const label = disabled ? "No members yet" : "Members";
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
@@ -43,13 +41,27 @@ const Filters = ({ collaborators, selectedIds, onChange }: FiltersProps) => {
                 disabled={disabled}
                 suppressHydrationWarning
                 className={cn(
+                    TOOLBAR_CONTROL_HEIGHT,
                     "control-surface py-2 px-3 w-full flex items-center justify-between cursor-pointer text-small gap-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     disabled
                         ? "cursor-not-allowed text-foreground-third"
                         : "hover:bg-card-background-hover",
                 )}
             >
-                <span>{label}</span>
+                <span className="flex items-center gap-2">
+                    {label}
+                    {!disabled && (
+                        <FixedDigits
+                            value={
+                                selectedIds.length > 0
+                                    ? selectedIds.length
+                                    : undefined
+                            }
+                            slots={digitSlotsFor(collaborators.length)}
+                            className="text-foreground-second"
+                        />
+                    )}
+                </span>
                 <Image
                     src="/icons/chevron-down.svg"
                     alt=""
@@ -77,13 +89,9 @@ const Filters = ({ collaborators, selectedIds, onChange }: FiltersProps) => {
                                 checked={checked}
                                 onCheckedChange={() => toggle(collaborator.id)}
                             />
-                            <UserAvatar
-                                user={collaborator}
-                                size="sm"
-                            />
+                            <UserAvatar user={collaborator} size="sm" />
                             <span className="truncate">
-                                {collaborator.firstName}{" "}
-                                {collaborator.lastName}
+                                {collaborator.firstName} {collaborator.lastName}
                             </span>
                         </label>
                     );
