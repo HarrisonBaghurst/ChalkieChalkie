@@ -19,6 +19,7 @@ import ConnectionsList from "../mobile/ConnectionsList";
 import ConnectionsSkeleton from "../skeletons/ConnectionsSkeleton";
 import ConnectionsTable from "./ConnectionsTable";
 import PageAction from "../PageAction";
+import DensityMenu from "../DensityMenu";
 
 type ConnectionsClientProps = {
     // Server-resolved, so the heading doesn't flash before Clerk hydrates.
@@ -287,7 +288,8 @@ const ConnectionsClient = ({
                                         : undefined
                                 }
                                 toolbar={
-                                    <div className="flex items-center justify-end">
+                                    <div className="flex items-center justify-end gap-3">
+                                        <DensityMenu />
                                         <PageAction
                                             role={serverRole}
                                             onLinked={handleLinked}
