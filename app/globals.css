@@ -48,7 +48,7 @@
 
     --card-background: hsl(0, 0%, 12%);
     --card-background-hover: hsl(0, 0%, 17%);
-    --selected: hsl(0, 0%, 10%);
+    --selected: hsl(0, 0%, 9%);
     --card-shadow: hsl(0, 0, 12%);
     --card-child-background: hsl(0, 1%, 37%);
     --card-child-shadow: hsl(0, 0, 20%);

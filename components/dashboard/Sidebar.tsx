@@ -36,7 +36,7 @@ type SidebarItem = {
 };
 
 const navItemClass =
-    "flex gap-3 items-center radius-control px-2 py-2 text-foreground-second transition-colors";
+    "flex gap-3 items-center rounded-sm px-2 py-2 text-foreground-second transition-colors";
 
 const navItemEnabledClass =
     "cursor-pointer hover:bg-foreground/3 hover:text-foreground";
@@ -48,8 +48,8 @@ const railRowClass = (collapsed: CollapseState) =>
     byCollapseState(
         collapsed,
         "w-9 px-0 justify-center",
-        "",
-        "w-9 px-0 justify-center lg:w-auto lg:px-2 lg:justify-start",
+        "-mx-2",
+        "w-9 px-0 justify-center lg:w-auto lg:px-2 lg:justify-start lg:-mx-2",
     );
 
 const panelOnlyClass = (collapsed: CollapseState) =>
@@ -75,7 +75,20 @@ const RailTooltip = ({
     </Tooltip>
 );
 
-const Divider = () => <div className="mx-4 border-t border-foreground/15" />;
+const gutterPadClass = (collapsed: CollapseState) =>
+    byCollapseState(collapsed, "px-4", "px-6", "px-4 lg:px-6");
+
+const gutterMarginClass = (collapsed: CollapseState) =>
+    byCollapseState(collapsed, "mx-4", "mx-6", "mx-4 lg:mx-6");
+
+const Divider = ({ collapsed }: { collapsed: CollapseState }) => (
+    <div
+        className={cn(
+            "border-t border-foreground/15",
+            gutterMarginClass(collapsed),
+        )}
+    />
+);
 
 const Section = ({
     title,
@@ -86,10 +99,12 @@ const Section = ({
     collapsed: CollapseState;
     children: React.ReactNode;
 }) => (
-    <div className="flex flex-col gap-2 px-4 py-4">
+    <div
+        className={cn("flex flex-col gap-4 py-4", gutterPadClass(collapsed))}
+    >
         <p
             className={cn(
-                "px-2 text-caption text-foreground-third text-nowrap",
+                "text-caption text-foreground-third text-nowrap",
                 panelOnlyClass(collapsed),
             )}
         >
@@ -146,7 +161,7 @@ const Sidebar = ({ role: serverRole }: SidebarProps) => {
             <>
                 <div
                     className={cn(
-                        "px-1.5 flex gap-2.5 items-center",
+                        "flex gap-2.5 items-center",
                         !item.status && !item.active && "opacity-25",
                     )}
                 >
@@ -159,7 +174,7 @@ const Sidebar = ({ role: serverRole }: SidebarProps) => {
                             "text-small text-nowrap",
                             item.active
                                 ? "text-foreground"
-                                : "text-foreground-third",
+                                : "text-foreground-second",
                             panelOnlyClass(collapsed),
                         )}
                     >
@@ -226,7 +241,12 @@ const Sidebar = ({ role: serverRole }: SidebarProps) => {
             )}
         >
             <div className="bg-background border-r border-foreground/15 h-full w-full flex flex-col overflow-hidden">
-                <div className="flex items-center h-17 shrink-0 px-6">
+                <div
+                    className={cn(
+                        "flex items-center h-17 shrink-0",
+                        gutterPadClass(collapsed),
+                    )}
+                >
                     <Link
                         href="/"
                         className={cn(
@@ -237,20 +257,21 @@ const Sidebar = ({ role: serverRole }: SidebarProps) => {
                         Chalkie Chalkie
                     </Link>
                 </div>
-                <Divider />
+                <Divider collapsed={collapsed} />
                 <Section title="Navigation" collapsed={collapsed}>
                     {navigation.map((item, i) => renderItem(item, i))}
                 </Section>
                 <div className="mt-auto">
-                    <Divider />
+                    <Divider collapsed={collapsed} />
                     <Section title="Account" collapsed={collapsed}>
                         {account.map((item, i) => renderItem(item, i))}
                     </Section>
                 </div>
-                <Divider />
+                <Divider collapsed={collapsed} />
                 <div
                     className={cn(
-                        "flex px-4 py-4",
+                        "flex py-4",
+                        gutterPadClass(collapsed),
                         byCollapseState(
                             collapsed,
                             "justify-center",
