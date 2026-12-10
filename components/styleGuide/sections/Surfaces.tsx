@@ -50,7 +50,7 @@ const Surfaces = () => (
 
         <Block
             title="Control surface"
-            description="The canonical chrome for interactive controls — filled card surface, hairline border, control-tier rounding, 150ms colour transition. Tabs, selects, popovers and the dashboard filter bar all use it, which is what makes them read as one family."
+            description="The canonical chrome for interactive controls — filled card surface clipped to the padding box, hairline border, control-tier rounding, 150ms colour transition. The clip matches Button's bg-clip-padding, so the translucent hairline sits over the page rather than the fill and reads identically on a button and the inputs beside it. Tabs, selects, popovers and the dashboard filter bar all use it, which is what makes them read as one family."
         >
             <div className="flex flex-col gap-5">
                 <div className="flex flex-wrap gap-4">

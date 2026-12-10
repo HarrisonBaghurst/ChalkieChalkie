@@ -12,17 +12,17 @@ const buttonVariants = cva(
                 default:
                     "bg-brand border-brand-light text-primary-foreground hover:bg-brand/85",
                 primary:
-                    "bg-foreground text-primary-foreground hover:bg-primary/85",
-                cta: "bg-cta text-cta-foreground hover:bg-cta/85",
+                    "border-border bg-foreground text-primary-foreground hover:bg-primary/85",
+                cta: "border-border bg-cta text-cta-foreground hover:bg-cta/85",
                 secondary:
                     "border-2 border-foreground text-secondary-foreground hover:bg-accent",
                 outline:
-                    "bg-accent text-foreground hover:bg-foreground-third/35 aria-expanded:bg-foreground-third/35",
+                    "border-border bg-card-background text-foreground hover:bg-card-background-hover aria-expanded:bg-card-background-hover",
                 ghost: "text-foreground hover:bg-accent aria-expanded:bg-accent",
                 destructive:
-                    "bg-destructive text-foreground hover:bg-destructive/90 focus-visible:border-destructive/40 focus-visible:ring-destructive/30",
+                    "border-border bg-destructive text-foreground hover:bg-destructive/90 focus-visible:border-destructive/40 focus-visible:ring-destructive/30",
                 success:
-                    "bg-success text-foreground hover:bg-success/90 focus-visible:border-success/40 focus-visible:ring-success/30",
+                    "border-border bg-success text-foreground hover:bg-success/90 focus-visible:border-success/40 focus-visible:ring-success/30",
                 link: "text-primary underline-offset-4 hover:underline",
             },
             size: {

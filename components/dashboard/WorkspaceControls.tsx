@@ -135,7 +135,7 @@ const WorkspaceControls = ({
                                     variant="outline"
                                     onClick={onClearFilters}
                                     className={cn(
-                                        "px-3 py-2 text-small",
+                                        "px-5 py-2 text-small",
                                         TOOLBAR_CONTROL_HEIGHT,
                                     )}
                                 >

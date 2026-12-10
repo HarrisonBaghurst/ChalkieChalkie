@@ -323,7 +323,7 @@
        `hover:bg-card-background-hover` on individually interactive controls
        to get the brighten-on-hover behaviour. */
     .control-surface {
-        background-color: var(--card-background);
+        background: var(--card-background) padding-box;
         border: 1px solid
             color-mix(in oklab, var(--foreground-third) 25%, transparent);
         border-radius: var(--radius-lg);
