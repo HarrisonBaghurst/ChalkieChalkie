@@ -14,6 +14,7 @@ import {
 
 const CURSOR_FLUSH_MS = 250;
 const KEEPALIVE_MS = 30_000;
+const PONG_TIMEOUT_MS = 10_000;
 const RECONNECT_MIN_MS = 250;
 const RECONNECT_MAX_MS = 8_000;
 const OFFLINE_NOTICE_MS = 3_000;
@@ -80,11 +81,13 @@ const removeByIds = <T extends { id: string }>(
 
 export class RealtimeRoom {
     private socket: WebSocket | null = null;
+    private tabId = crypto.randomUUID();
     private listeners = new Set<Listener>();
     private closed = false;
     private attempt = 0;
     private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
     private keepaliveTimer: ReturnType<typeof setInterval> | null = null;
+    private pongTimer: ReturnType<typeof setTimeout> | null = null;
     private offlineTimer: ReturnType<typeof setTimeout> | null = null;
 
     private strokes: readonly Stroke[] | null = null;
@@ -173,10 +176,10 @@ export class RealtimeRoom {
         if (this.closed) return;
 
         const base = process.env.NEXT_PUBLIC_REALTIME_URL!;
-        const socket = new WebSocket(`${base}/room/${this.roomId}/ws`, [
-            REALTIME_SUBPROTOCOL,
-            ticket,
-        ]);
+        const socket = new WebSocket(
+            `${base}/room/${this.roomId}/ws?tab=${this.tabId}`,
+            [REALTIME_SUBPROTOCOL, ticket],
+        );
         this.socket = socket;
 
         socket.onopen = () => {
@@ -193,13 +196,20 @@ export class RealtimeRoom {
             }
 
             this.keepaliveTimer = setInterval(() => {
-                if (socket.readyState === WebSocket.OPEN) socket.send("ping");
+                if (socket.readyState !== WebSocket.OPEN) return;
+                socket.send("ping");
+                if (this.pongTimer) return;
+                this.pongTimer = setTimeout(
+                    () => this.abandon(socket),
+                    PONG_TIMEOUT_MS,
+                );
             }, KEEPALIVE_MS);
 
             this.emit();
         };
 
         socket.onmessage = (event) => {
+            this.clearPongTimer();
             if (typeof event.data !== "string" || event.data === "pong") return;
             this.receive(JSON.parse(event.data) as ServerMessage);
         };
@@ -216,6 +226,19 @@ export class RealtimeRoom {
         };
 
         socket.onerror = () => socket.close();
+    }
+
+    private abandon(socket: WebSocket) {
+        this.pongTimer = null;
+        if (this.socket !== socket) return;
+        socket.onopen = null;
+        socket.onmessage = null;
+        socket.onclose = null;
+        socket.onerror = null;
+        socket.close();
+        this.stopKeepalive();
+        this.socket = null;
+        this.scheduleReconnect();
     }
 
     private receive(message: ServerMessage) {
@@ -500,6 +523,12 @@ export class RealtimeRoom {
     private stopKeepalive() {
         if (this.keepaliveTimer) clearInterval(this.keepaliveTimer);
         this.keepaliveTimer = null;
+        this.clearPongTimer();
+    }
+
+    private clearPongTimer() {
+        if (this.pongTimer) clearTimeout(this.pongTimer);
+        this.pongTimer = null;
     }
 
     private clearOfflineTimer() {

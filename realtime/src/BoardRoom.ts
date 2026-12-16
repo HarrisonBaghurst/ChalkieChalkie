@@ -25,11 +25,16 @@ const PRESENCE_BURST = 60;
 const PRESENCE_REFILL_PER_SECOND = 30;
 const CONNECT_BURST = 5;
 const CONNECT_REFILL_PER_SECOND = 1 / 60;
+const STALE_AFTER_MS = 150_000;
+const SWEEP_INTERVAL_MS = 120_000;
+const TAB_ID = /^[A-Za-z0-9-]{1,64}$/;
 
 type Attachment = {
     connectionId: number;
     userId: string;
     info: UserInfo;
+    tab: string | null;
+    connectedAt: number;
 };
 
 type Bucket = { tokens: number; last: number };
@@ -179,6 +184,7 @@ export class BoardRoom implements DurableObject {
                 socket.close(1001, "Room deleted");
             }
             this.connections.clear();
+            await this.ctx.storage.deleteAlarm();
             await this.ctx.storage.deleteAll();
             // Left empty, not re-migrated: the next connection rebuilds the
             // schema, so an unvisited deleted room stops existing entirely.
@@ -221,9 +227,31 @@ export class BoardRoom implements DurableObject {
             return new Response("Missing room cap", { status: 400 });
         }
 
+        const rawTab = url.searchParams.get("tab");
+        const tab = rawTab && TAB_ID.test(rawTab) ? rawTab : null;
+
+        const now = Date.now();
+        const gone = this.sweepStale(now);
+        if (tab) {
+            for (const peer of this.ctx.getWebSockets()) {
+                if (gone.has(peer)) continue;
+                const peerAttachment =
+                    peer.deserializeAttachment() as Attachment | null;
+                if (
+                    peerAttachment?.userId !== userId ||
+                    peerAttachment.tab !== tab
+                ) {
+                    continue;
+                }
+                this.closeGhost(peer, "Replaced by reconnect");
+                gone.add(peer);
+            }
+        }
+
         let held = 0;
         const liveUsers = new Set<string>();
         for (const peer of this.ctx.getWebSockets()) {
+            if (gone.has(peer)) continue;
             const peerAttachment =
                 peer.deserializeAttachment() as Attachment | null;
             if (!peerAttachment) continue;
@@ -265,7 +293,13 @@ export class BoardRoom implements DurableObject {
         const [client, server] = Object.values(pair);
 
         const connectionId = this.nextConnectionId++;
-        const attachment: Attachment = { connectionId, userId, info };
+        const attachment: Attachment = {
+            connectionId,
+            userId,
+            info,
+            tab,
+            connectedAt: now,
+        };
 
         // acceptWebSocket, not server.accept(): hibernation is what keeps an
         // idle room off the duration meter.
@@ -287,12 +321,53 @@ export class BoardRoom implements DurableObject {
             server,
         );
 
+        await this.ensureAlarm();
+
         // Chrome fails the handshake unless the chosen subprotocol is echoed.
         return new Response(null, {
             status: 101,
             webSocket: client,
             headers: { "Sec-WebSocket-Protocol": REALTIME_SUBPROTOCOL },
         });
+    }
+
+    private sweepStale(now: number): Set<WebSocket> {
+        const gone = new Set<WebSocket>();
+        for (const socket of this.ctx.getWebSockets()) {
+            const attachment =
+                socket.deserializeAttachment() as Attachment | null;
+            if (!attachment) continue;
+            const lastPing =
+                this.ctx.getWebSocketAutoResponseTimestamp(socket)?.getTime() ??
+                0;
+            const lastSeen = Math.max(lastPing, attachment.connectedAt ?? 0);
+            if (now - lastSeen <= STALE_AFTER_MS) continue;
+            this.closeGhost(socket, "Stale connection");
+            gone.add(socket);
+        }
+        return gone;
+    }
+
+    private closeGhost(socket: WebSocket, reason: string) {
+        try {
+            socket.close(1001, reason);
+        } catch {}
+        this.dropSocket(socket);
+    }
+
+    private async ensureAlarm() {
+        if ((await this.ctx.storage.getAlarm()) !== null) return;
+        await this.ctx.storage.setAlarm(Date.now() + SWEEP_INTERVAL_MS);
+    }
+
+    async alarm() {
+        const now = Date.now();
+        const gone = this.sweepStale(now);
+        const remaining = this.ctx
+            .getWebSockets()
+            .filter((socket) => !gone.has(socket));
+        if (remaining.length === 0) return;
+        await this.ctx.storage.setAlarm(now + SWEEP_INTERVAL_MS);
     }
 
     private sendInit(socket: WebSocket, self: Attachment) {
