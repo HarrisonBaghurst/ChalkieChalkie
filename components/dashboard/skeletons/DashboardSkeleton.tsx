@@ -3,7 +3,7 @@ import { Rows3Icon, SlidersHorizontalIcon } from "lucide-react";
 import Skeleton from "@/components/ui/Skeleton";
 import { fieldClasses } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { UPCOMING_TABLE_COLUMNS } from "@/lib/dashboardTableColumns";
+import { WORKSPACE_TABLE_COLUMNS } from "@/lib/dashboardTableColumns";
 import { useSidebarCollapse } from "../sidebarCollapse";
 import { nextCardWidth } from "../Next";
 import { PANEL_SURFACE } from "../cardSurface";
@@ -120,7 +120,7 @@ const ControlsSkeleton = () => {
 const TableSkeleton = () => {
     return (
         <DataTable
-            columns={UPCOMING_TABLE_COLUMNS}
+            columns={WORKSPACE_TABLE_COLUMNS}
             toolbar={<ControlsSkeleton />}
         >
             {Array.from({ length: PLACEHOLDER_ROWS }).map((_, i) => (

@@ -51,7 +51,7 @@ components/
            │                     clear, DensityMenu), rendered twice — once for
            │                     the mobile list, once as DataTable's toolbar
            ├─ WorkspaceLists   ← upcoming/past tabs
-           │    └─ WorkspaceTable + WorkspaceTableRow (+ RowActionsMenu, PeopleStack)
+           │    └─ WorkspaceTable + WorkspaceTableRow (+ RowActionsMenu, HoldMenuItem, WorkspaceSheet)
            ├─ DataTable.tsx    ← the one table shell (see Data Table below), with
            │                     DataTableRow; used by both tables and both skeletons
            ├─ WorkspaceModal   ← create/edit, steps in workspaceModalSteps/

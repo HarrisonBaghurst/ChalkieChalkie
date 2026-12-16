@@ -172,7 +172,7 @@ const Components = () => {
         >
             <Block
                 title="Button"
-                description="Nine variants. default is the brand-blue action. primary is the cream pill — --foreground fill, dark label — used for the home page calls to action, and there should be at most one per view. cta is the hero's own call to action, filled with --cta and labelled in --cta-foreground, so it can differ from the navbar's primary pill. secondary and outline are for supporting actions: outline is solid despite the name and wears .control-surface's chrome exactly — --card-background fill, --card-background-hover on hover or while its menu is open, the --border hairline — so it reads as one family with the inputs, selects and filter triggers beside it; secondary sits below the card instead. ghost is for icon buttons and toolbar chrome, link for inline navigation. The filled variants (primary, cta, outline, destructive, success) carry the same --border hairline as .control-surface, so a button and the inputs beside it share one edge; default and secondary keep their own borders, and ghost and link have none. Every variant and size is a pill, and the icon sizes are circles: shape marks a Button as an action, so a trigger that opens a menu or picks a value is a rounded rectangle instead."
+                description="Nine variants. default is the standard action, filled with --cta exactly like cta, so every filled action across the app is the same blue. primary is the cream pill — --foreground fill, dark label — used for the home page calls to action, and there should be at most one per view. cta is the hero's own call to action, filled with --cta and labelled in --cta-foreground, so it can differ from the navbar's primary pill. secondary and outline are for supporting actions: outline is solid despite the name and wears .control-surface's chrome exactly — --card-background fill, --card-background-hover on hover or while its menu is open, the --border hairline — so it reads as one family with the inputs, selects and filter triggers beside it; secondary sits below the card instead. ghost is for icon buttons and toolbar chrome, link for inline navigation. The filled variants (default, primary, cta, outline, destructive, success) carry the same --border hairline as .control-surface, so a button and the inputs beside it share one edge; secondary keeps its own border, and ghost and link have none. Every variant and size is a pill, and the icon sizes are circles: shape marks a Button as an action, so a trigger that opens a menu or picks a value is a rounded rectangle instead."
             >
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-wrap items-center gap-4">
@@ -520,8 +520,8 @@ const Components = () => {
                 <Note tone="rule">
                     <Code>Tooltip</Code> opens on hover and focus only, so its
                     content is unreachable on a touch screen. When the tooltip
-                    is the only way to read something — <Code>PeopleStack</Code>
-                    , a truncated table cell — use <Code>TapTooltip</Code>{" "}
+                    is the only way to read something, use{" "}
+                    <Code>TapTooltip</Code>{" "}
                     instead: same look, but a tap opens it and a tap away closes
                     it. Decorative labels naming an action the trigger already
                     performs can stay on <Code>Tooltip</Code>.

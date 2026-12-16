@@ -46,16 +46,36 @@ const Cols = <K extends string>({
 type DataTableRowProps<K extends string> = {
     columns: readonly TableColumn<K>[];
     cells: Record<K, ReactNode>;
+    onOpen?: () => void;
+    label?: string;
 };
 
 export const DataTableRow = <K extends string>({
     columns,
     cells,
+    onOpen,
+    label,
 }: DataTableRowProps<K>) => {
     const { density } = useTableDensity();
 
     return (
-        <tr>
+        <tr
+            tabIndex={onOpen ? 0 : undefined}
+            aria-label={label}
+            onClick={onOpen}
+            onKeyDown={
+                onOpen
+                    ? (e) => {
+                          if (e.target !== e.currentTarget) return;
+                          if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              onOpen();
+                          }
+                      }
+                    : undefined
+            }
+            className={cn(onOpen && "group/row cursor-pointer outline-none")}
+        >
             {columns.map((col) => (
                 <td
                     key={col.key}
@@ -63,6 +83,8 @@ export const DataTableRow = <K extends string>({
                         CELL_CLASS,
                         DENSITY_ROW_CLASS[density],
                         col.pin && BODY_PIN_CLASS[col.pin],
+                        onOpen &&
+                            "transition-colors group-hover/row:bg-card-background-hover group-focus-visible/row:bg-card-background-hover",
                     )}
                 >
                     {cells[col.key]}

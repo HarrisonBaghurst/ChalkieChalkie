@@ -7,6 +7,7 @@ import { userInfo, Workspace } from "@/types/userTypes";
 import { mapRoomRow, type RoomRow } from "@/lib/workspaceMapping";
 import { responseDenialCopy } from "@/lib/planDenialCopy";
 import { startTimeLockReason } from "@/lib/workspaceLifecycle";
+import { requestWorkspaceDelete } from "@/lib/requestWorkspaceDelete";
 import { useEntitlements } from "@/hooks/useEntitlements";
 import BasicsStep from "./workspaceModalSteps/BasicsStep";
 import ScheduleStep from "./workspaceModalSteps/ScheduleStep";
@@ -174,30 +175,11 @@ const WorkspaceModalContent = ({
     const handleDelete = async () => {
         if (mode.kind !== "edit" || deleting) return;
         setDeleting(true);
-
-        try {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_APP_URL}/api/workspaces/${mode.workspace.id}`,
-                { method: "DELETE" },
-            );
-
-            if (!res.ok) {
-                const denial = await responseDenialCopy(res);
-                toast.error(denial?.title ?? "Failed to delete workspace.", {
-                    description: denial?.description ?? "Please try again.",
-                });
-                return;
-            }
-
-            toast.success("Workspace deleted.");
-            onDeleted(mode.workspace.id);
-            onClose();
-        } catch (err) {
-            console.error(err);
-            toast.error("Something went wrong.");
-        } finally {
-            setDeleting(false);
-        }
+        const deleted = await requestWorkspaceDelete(mode.workspace.id);
+        setDeleting(false);
+        if (!deleted) return;
+        onDeleted(mode.workspace.id);
+        onClose();
     };
 
     const isFinalStep = step === STEPS.length;
@@ -237,7 +219,7 @@ const WorkspaceModalContent = ({
                                         size="sm"
                                         onClick={handleDelete}
                                         disabled={deleting}
-                                        className="text-red-500 font-poppins-bold hover:text-red-600"
+                                        className="text-red-500 hover:text-red-600"
                                     >
                                         {deleting ? "Deleting..." : "Delete"}
                                     </Button>

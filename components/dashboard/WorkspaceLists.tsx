@@ -6,10 +6,7 @@ import WorkspaceTable, { WorkspaceRow } from "./WorkspaceTable";
 import WorkspaceList from "./mobile/WorkspaceList";
 import { userInfo, Workspace } from "@/types/userTypes";
 import { DashboardFilterState } from "@/lib/dashboardFilters";
-import {
-    UPCOMING_TABLE_COLUMNS,
-    WORKSPACE_TABLE_COLUMNS,
-} from "@/lib/dashboardTableColumns";
+import { WORKSPACE_TABLE_COLUMNS } from "@/lib/dashboardTableColumns";
 
 type WorkspaceListsProps = {
     upcoming: Workspace[];
@@ -109,11 +106,7 @@ const WorkspaceLists = ({
             <div className="hidden md:block">
                 <WorkspaceTable
                     rows={rowsByTab[activeTab]}
-                    columns={
-                        activeTab === "upcoming"
-                            ? UPCOMING_TABLE_COLUMNS
-                            : WORKSPACE_TABLE_COLUMNS
-                    }
+                    columns={WORKSPACE_TABLE_COLUMNS}
                     usersMap={usersMap}
                     friends={friends}
                     toolbar={controls}

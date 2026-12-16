@@ -22,3 +22,8 @@ export const pickCounterparty = (
     viewerId: string | undefined | null,
 ): userInfo | null =>
     pickCounterparties(workspace, usersMap, viewerId)[0] ?? null;
+
+export const participantRole = (
+    workspace: Workspace,
+    userId: string,
+): "Tutor" | "Student" => (isHost(userId, workspace) ? "Tutor" : "Student");

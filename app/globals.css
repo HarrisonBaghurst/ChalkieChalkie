@@ -93,6 +93,7 @@
     --accent-foreground: var(--foreground);
 
     --destructive: #c21f2f;
+    --destructive-light: #f07a84;
     --success: #3a9630;
     --warning: #d9822b;
 
@@ -192,6 +193,7 @@
     --color-border: var(--border);
 
     --color-destructive: var(--destructive);
+    --color-destructive-light: var(--destructive-light);
 
     --color-success: var(--success);
     --color-warning: var(--warning);

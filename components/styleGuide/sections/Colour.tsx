@@ -120,6 +120,10 @@ const Colour = () => (
                     usage="Delete actions and error states. Button variant destructive, badge variant destructive."
                 />
                 <Swatch
+                    token="--destructive-light"
+                    usage="text-destructive-light. Red text sitting on a --destructive tint, where --destructive itself falls to 3:1 — the dashboard's hold-to-delete menu item. Clears 4.5:1 even under the item's full hold fill."
+                />
+                <Swatch
                     token="--success"
                     usage="Confirmation only. Button variant success, badge variant success."
                 />

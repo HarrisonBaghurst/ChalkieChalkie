@@ -10,7 +10,7 @@ const buttonVariants = cva(
         variants: {
             variant: {
                 default:
-                    "bg-brand border-brand-light text-primary-foreground hover:bg-brand/85",
+                    "border-border bg-cta text-cta-foreground hover:bg-cta/85",
                 primary:
                     "border-border bg-foreground text-primary-foreground hover:bg-primary/85",
                 cta: "border-border bg-cta text-cta-foreground hover:bg-cta/85",
@@ -29,7 +29,7 @@ const buttonVariants = cva(
                 xs: "h-fit gap-1 px-2 py-0.5 text-caption",
                 sm: "h-fit gap-1.5 rounded-full px-5 py-2 text-lg",
                 default: "h-fit gap-1.5 px-5 py-2 text-caption",
-                lg: "h-fit gap-2 px-8 py-4 text-body font-poppins-bold",
+                lg: "h-fit gap-2 px-8 py-4 text-body",
                 icon: "size-9",
                 "icon-xs": "size-6",
                 "icon-sm": "size-7",
