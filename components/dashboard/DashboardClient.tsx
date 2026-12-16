@@ -237,6 +237,11 @@ const DashboardClient = ({
 
     const activeFilters = hasActiveDashboardFilters(filters);
 
+    const feedbackDue =
+        role === "tutor" &&
+        !!user &&
+        previousAll.some((w) => isHost(user.id, w) && !w.feedback);
+
     const nextWorkspace = upcomingAll.find((w) => !!w.startTime) ?? null;
 
     const checklistCounts: ChecklistCounts = {
@@ -343,6 +348,7 @@ const DashboardClient = ({
                     <WorkspaceLists
                         upcoming={upcomingFiltered}
                         previous={previousFiltered}
+                        feedbackDue={feedbackDue}
                         usersMap={usersMap}
                         collaborators={collaborators}
                         filters={filters}

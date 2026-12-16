@@ -16,8 +16,15 @@ import { cn } from "@/lib/utils";
 
 export type TabId = "upcoming" | "previous" | "all";
 
+export type WorkspaceTab = {
+    id: TabId;
+    label: string;
+    count: number;
+    alert?: string;
+};
+
 type WorkspaceControlsProps = {
-    tabs: { id: TabId; label: string; count: number }[];
+    tabs: WorkspaceTab[];
     activeTab: TabId;
     onChangeTab: (id: TabId) => void;
     collaborators: userInfo[];
@@ -63,9 +70,20 @@ const WorkspaceControls = ({
                             <TabsTrigger
                                 key={tab.id}
                                 value={tab.id}
-                                className="h-full"
+                                className="h-full border-border/40"
                             >
                                 <span className="text-small">{tab.label}</span>
+                                {tab.alert && (
+                                    <>
+                                        <span
+                                            aria-hidden
+                                            className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-amber-400"
+                                        />
+                                        <span className="sr-only">
+                                            {tab.alert}
+                                        </span>
+                                    </>
+                                )}
                                 <FixedDigits
                                     value={tab.count}
                                     slots={countSlots}

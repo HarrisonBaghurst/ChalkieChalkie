@@ -2,7 +2,7 @@ import React from "react";
 import Skeleton from "@/components/ui/Skeleton";
 import { DataTableRow } from "../DataTable";
 import {
-    WORKSPACE_TABLE_COLUMNS,
+    UPCOMING_TABLE_COLUMNS,
     WorkspaceColumnKey,
 } from "@/lib/dashboardTableColumns";
 
@@ -25,7 +25,7 @@ const cells: Record<WorkspaceColumnKey, React.ReactNode> = {
 };
 
 const WorkspaceTableRowSkeleton = () => (
-    <DataTableRow columns={WORKSPACE_TABLE_COLUMNS} cells={cells} />
+    <DataTableRow columns={UPCOMING_TABLE_COLUMNS} cells={cells} />
 );
 
 export default WorkspaceTableRowSkeleton;

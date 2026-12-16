@@ -1,15 +1,20 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import WorkspaceControls, { TabId } from "./WorkspaceControls";
+import WorkspaceControls, { TabId, WorkspaceTab } from "./WorkspaceControls";
 import WorkspaceTable, { WorkspaceRow } from "./WorkspaceTable";
 import WorkspaceList from "./mobile/WorkspaceList";
 import { userInfo, Workspace } from "@/types/userTypes";
 import { DashboardFilterState } from "@/lib/dashboardFilters";
+import {
+    UPCOMING_TABLE_COLUMNS,
+    WORKSPACE_TABLE_COLUMNS,
+} from "@/lib/dashboardTableColumns";
 
 type WorkspaceListsProps = {
     upcoming: Workspace[];
     previous: Workspace[];
+    feedbackDue: boolean;
     usersMap: Record<string, userInfo>;
     collaborators: userInfo[];
     filters: DashboardFilterState;
@@ -30,6 +35,7 @@ type WorkspaceListsProps = {
 const WorkspaceLists = ({
     upcoming,
     previous,
+    feedbackDue,
     usersMap,
     collaborators,
     filters,
@@ -61,9 +67,14 @@ const WorkspaceLists = ({
         all: [...upcomingRows, ...previousRows],
     };
 
-    const tabs: { id: TabId; label: string; count: number }[] = [
+    const tabs: WorkspaceTab[] = [
         { id: "upcoming", label: "Upcoming", count: upcomingRows.length },
-        { id: "previous", label: "Previous", count: previousRows.length },
+        {
+            id: "previous",
+            label: "Previous",
+            count: previousRows.length,
+            alert: feedbackDue ? "Feedback needed" : undefined,
+        },
         { id: "all", label: "All", count: rowsByTab.all.length },
     ];
 
@@ -98,6 +109,11 @@ const WorkspaceLists = ({
             <div className="hidden md:block">
                 <WorkspaceTable
                     rows={rowsByTab[activeTab]}
+                    columns={
+                        activeTab === "upcoming"
+                            ? UPCOMING_TABLE_COLUMNS
+                            : WORKSPACE_TABLE_COLUMNS
+                    }
                     usersMap={usersMap}
                     friends={friends}
                     toolbar={controls}

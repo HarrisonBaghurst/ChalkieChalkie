@@ -8,10 +8,8 @@ import { formatSessionTime } from "@/lib/textUtils";
 import { isHost } from "@/lib/workspaceHost";
 import { pickCounterparties } from "@/lib/dashboardCounterparty";
 import { joinDenialLabel, lifecycleStatus } from "@/lib/workspaceLifecycle";
-import {
-    WORKSPACE_TABLE_COLUMNS,
-    WorkspaceColumnKey,
-} from "@/lib/dashboardTableColumns";
+import { WorkspaceColumnKey } from "@/lib/dashboardTableColumns";
+import { TableColumn } from "@/lib/tableColumns";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useEntitlements } from "@/hooks/useEntitlements";
 import { useNow } from "@/hooks/useNow";
@@ -30,6 +28,7 @@ export type WorkspaceBucket = "upcoming" | "previous";
 type WorkspaceTableRowProps = {
     workspace: Workspace;
     bucket: WorkspaceBucket;
+    columns: readonly TableColumn<WorkspaceColumnKey>[];
     usersMap: Record<string, userInfo>;
     friends: userInfo[];
     onUpdated: (workspace: Workspace, collaborators: userInfo[]) => void;
@@ -47,6 +46,7 @@ const truncated = (text: string) => (
 const WorkspaceTableRow = ({
     workspace,
     bucket,
+    columns,
     usersMap,
     friends,
     onUpdated,
@@ -140,10 +140,15 @@ const WorkspaceTableRow = ({
             truncated(workspace.feedback)
         ) : canAddFeedback ? (
             <Button
-                variant="outline"
-                size="sm"
+                variant="link"
+                size="xs"
+                className="px-0 text-small text-foreground-second hover:text-foreground"
                 onClick={() => setModalStep(FEEDBACK_STEP)}
             >
+                <span
+                    aria-hidden
+                    className="size-1.5 rounded-full bg-amber-400"
+                />
                 Add feedback
             </Button>
         ) : (
@@ -202,7 +207,7 @@ const WorkspaceTableRow = ({
         ),
     };
 
-    return <DataTableRow columns={WORKSPACE_TABLE_COLUMNS} cells={cells} />;
+    return <DataTableRow columns={columns} cells={cells} />;
 };
 
 export default WorkspaceTableRow;

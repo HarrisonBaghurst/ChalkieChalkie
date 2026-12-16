@@ -18,3 +18,6 @@ export const WORKSPACE_TABLE_COLUMNS = [
     { key: "status", label: "Status", minWidth: 175 },
     { key: "actions", label: "", minWidth: 56, pin: "right" },
 ] as const satisfies readonly TableColumn<WorkspaceColumnKey>[];
+
+export const UPCOMING_TABLE_COLUMNS: readonly TableColumn<WorkspaceColumnKey>[] =
+    WORKSPACE_TABLE_COLUMNS.filter((col) => col.key !== "feedback");

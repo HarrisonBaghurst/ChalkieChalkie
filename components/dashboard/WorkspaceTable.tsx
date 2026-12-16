@@ -2,7 +2,8 @@
 
 import React from "react";
 import { userInfo, Workspace } from "@/types/userTypes";
-import { WORKSPACE_TABLE_COLUMNS } from "@/lib/dashboardTableColumns";
+import { WorkspaceColumnKey } from "@/lib/dashboardTableColumns";
+import { TableColumn } from "@/lib/tableColumns";
 import DataTable from "./DataTable";
 import WorkspaceTableRow, { WorkspaceBucket } from "./WorkspaceTableRow";
 
@@ -13,6 +14,7 @@ export type WorkspaceRow = {
 
 type WorkspaceTableProps = {
     rows: WorkspaceRow[];
+    columns: readonly TableColumn<WorkspaceColumnKey>[];
     usersMap: Record<string, userInfo>;
     friends: userInfo[];
     toolbar?: React.ReactNode;
@@ -25,6 +27,7 @@ type WorkspaceTableProps = {
 
 const WorkspaceTable = ({
     rows,
+    columns,
     usersMap,
     friends,
     toolbar,
@@ -33,7 +36,7 @@ const WorkspaceTable = ({
 }: WorkspaceTableProps) => {
     return (
         <DataTable
-            columns={WORKSPACE_TABLE_COLUMNS}
+            columns={columns}
             toolbar={toolbar}
             empty="No sessions"
         >
@@ -42,6 +45,7 @@ const WorkspaceTable = ({
                     key={row.workspace.id}
                     workspace={row.workspace}
                     bucket={row.bucket}
+                    columns={columns}
                     usersMap={usersMap}
                     friends={friends}
                     onUpdated={onWorkspaceUpdated}
