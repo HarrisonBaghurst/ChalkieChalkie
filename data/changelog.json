@@ -1,8 +1,43 @@
 {
     "title": "Changelog",
-    "currentVersion": "0.3.0",
+    "currentVersion": "0.3.1",
     "intro": "What have we been up to recently? Find out exactly whats changed in in each version below starting from the most recent changes.",
     "entries": [
+        {
+            "version": "0.3.1",
+            "date": "16 December 2026",
+            "overview": "This version starts a restyle across the app. It is a work in progress rather than the finished look. More changes are on the way, and the home page in particular is far from final.",
+            "changes": [
+                {
+                    "tag": "Changed",
+                    "text": "The home page has been redesigned, with Get started today in place of Request beta access."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "The header and footer outside the dashboard have been redesigned. Pricing is now in the footer only."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "New fonts, fully rounded buttons and a darker background across the app."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "The whiteboard and sign-in page now use squared paper, and other people's cursors have a new outlined style."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "Signing in now takes you to the dashboard if there is nowhere else you were headed."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "The dashboard sidebar has been simplified, and Create workspace and Link a student or tutor have moved to the bar above the table."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "The controls above the table now line up, and Clear filters only appears once a filter is on."
+                }
+            ]
+        },
         {
             "version": "0.3.0",
             "date": "27 September 2026",
