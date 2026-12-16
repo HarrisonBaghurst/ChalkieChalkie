@@ -101,7 +101,12 @@ const Footer = () => {
                 </div>
                 <div className="flex flex-wrap gap-x-12 gap-y-2 text-caption text-foreground-third">
                     <p>© Chalkie Chalkie 2026</p>
-                    <p>v{process.env.NEXT_PUBLIC_VERSION}</p>
+                    <Link
+                        href="/changelog"
+                        className="transition-colors hover:text-foreground hover:underline"
+                    >
+                        v{process.env.NEXT_PUBLIC_VERSION}
+                    </Link>
                     <p>Harrison Baghurst, trading as Chalkie Chalkie</p>
                 </div>
             </div>

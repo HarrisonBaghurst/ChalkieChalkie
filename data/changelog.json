@@ -35,6 +35,14 @@
                 {
                     "tag": "Changed",
                     "text": "The controls above the table now line up, and Clear filters only appears once a filter is on."
+                },
+                {
+                    "tag": "Fixed",
+                    "text": "After a dropped connection, the whiteboard no longer leaves a frozen copy of your cursor behind for you and everyone else. Anything you had selected is no longer stuck locked, and reconnecting a few times in a row no longer stops you joining or takes up someone else's place in the lesson."
+                },
+                {
+                    "tag": "Fixed",
+                    "text": "The whiteboard now notices a connection that has quietly stopped working and reconnects by itself within a few seconds, rather than appearing connected while your changes go nowhere."
                 }
             ]
         },

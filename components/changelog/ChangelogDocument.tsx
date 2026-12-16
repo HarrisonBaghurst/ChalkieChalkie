@@ -1,6 +1,7 @@
 import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { renderInline } from "@/components/inlineMarkup";
+import ReturnButton from "@/components/changelog/ReturnButton";
 import type {
     ChangelogChange,
     ChangelogDocument as ChangelogDocumentType,
@@ -30,6 +31,9 @@ const ChangelogDocument = ({
     return (
         <div className="w-full">
             <article className="mx-auto w-full max-w-4xl px-6 py-16 sm:px-8 sm:py-24">
+                <div className="mb-10">
+                    <ReturnButton />
+                </div>
                 <header className="mb-12">
                     <h1 className="text-display mb-3">{document.title}</h1>
                     <p className="text-small text-foreground-third">

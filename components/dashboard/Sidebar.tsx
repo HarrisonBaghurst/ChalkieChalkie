@@ -288,9 +288,12 @@ const Sidebar = ({ role: serverRole }: SidebarProps) => {
                     >
                         © Chalkie Chalkie 2026
                     </p>
-                    <p className="text-foreground-third text-caption">
+                    <Link
+                        href="/changelog"
+                        className="text-foreground-third text-caption transition-colors hover:text-foreground hover:underline"
+                    >
                         v{process.env.NEXT_PUBLIC_VERSION}
-                    </p>
+                    </Link>
                 </div>
             </div>
             <button
