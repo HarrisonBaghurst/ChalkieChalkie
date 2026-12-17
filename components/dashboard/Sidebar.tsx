@@ -250,7 +250,7 @@ const Sidebar = ({ role: serverRole }: SidebarProps) => {
                     <Link
                         href="/"
                         className={cn(
-                            "text-subheading text-foreground text-nowrap",
+                            "text-subheading font-semibold text-foreground text-nowrap",
                             panelOnlyClass(collapsed),
                         )}
                     >

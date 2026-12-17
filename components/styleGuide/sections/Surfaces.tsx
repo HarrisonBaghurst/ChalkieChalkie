@@ -76,7 +76,7 @@ const Surfaces = () => (
 
         <Block
             title="Brand surfaces"
-            description="Drawn from --brand. They mark the product's own moments — the sign-in card, progress, an arriving action — and never carry meaning that a status colour should carry. Dashboard cards don't use the brand at all: they switch between the two surfaces in components/dashboard/cardSurface.ts. PANEL_SURFACE is the resting card; ACTIVE_SURFACE raises the fill to --card-background-hover and the border to --foreground/50, and is earned, not decorative — the Coming up next card wears it only while the viewer can actually open the workspace."
+            description="Drawn from --brand. They mark the product's own moments — the sign-in card, progress, an arriving action — and never carry meaning that a status colour should carry. Dashboard cards don't use the brand at all: they switch between the two surfaces in components/dashboard/cardSurface.ts. PANEL_SURFACE is the resting card; ACTIVE_SURFACE raises the fill to --card-background-hover and the border to --foreground/50, and is earned, not decorative — the pricing tier card wears it only for the viewer's current plan."
         >
             <div className="flex flex-col gap-8">
                 <Grid cols={2}>

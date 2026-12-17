@@ -14,12 +14,15 @@ import { Button } from "@/components/ui/button";
 import StepperFormDialog from "@/components/forms/StepperFormDialog";
 import ReportConcernDialog from "@/components/ReportConcernDialog";
 import { BUG_REPORT } from "@/lib/forms/bugReport";
+import { planFactsLine } from "@/lib/planUsage";
 import { PlanStatus } from "@/types/planTypes";
+import type { EntitlementsState } from "@/hooks/useEntitlements";
 import { PlanSummary, SettingsData } from "@/types/settingsTypes";
 import { UserRole } from "@/types/userTypes";
 import DashboardShell from "../DashboardShell";
 import Sidebar from "../Sidebar";
 import TabBar from "../mobile/TabBar";
+import Usage from "../Usage";
 import { byCollapseState, useSidebarCollapse } from "../sidebarCollapse";
 import CancelPlanDialog from "./CancelPlanDialog";
 import DeleteAccountDialog from "./DeleteAccountDialog";
@@ -193,6 +196,23 @@ const PlanAndBilling = ({ plan }: { plan: PlanSummary }) => {
     );
 };
 
+const PlanUsage = ({ usage }: { usage: EntitlementsState }) => {
+    if (!usage.entitlements) return null;
+
+    return (
+        <SettingsCard
+            title="Usage"
+            description={planFactsLine(usage.entitlements)}
+        >
+            <Usage
+                entitlements={usage.entitlements}
+                usage={usage.usage}
+                linkedStudents={usage.linkedStudents}
+            />
+        </SettingsCard>
+    );
+};
+
 const HelpSection = () => {
     const [contacting, setContacting] = useState(false);
     const [reporting, setReporting] = useState(false);
@@ -357,6 +377,7 @@ const SettingsClient = ({
                         <PaymentOverdue plan={settings.plan} />
                         <PendingChange plan={settings.plan} />
                         <PlanAndBilling plan={settings.plan} />
+                        <PlanUsage usage={settings.usage} />
                         <HelpSection />
                         <DangerZone role={role} settings={settings} />
                     </SettingsColumn>

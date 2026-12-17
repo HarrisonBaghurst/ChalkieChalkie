@@ -18,7 +18,6 @@ type DashboardShellProps = {
     crumbs: Crumb[];
     initialCollapsed?: CollapseState;
     initialDensity?: TableDensity;
-    overlay?: React.ReactNode;
     children: React.ReactNode;
 };
 
@@ -30,7 +29,6 @@ const DashboardShell = ({
     crumbs,
     initialCollapsed = null,
     initialDensity = "default",
-    overlay,
     children,
 }: DashboardShellProps) => {
     const [collapsed, setCollapsed] = useState<CollapseState>(initialCollapsed);
@@ -70,8 +68,6 @@ const DashboardShell = ({
                                 "md:ml-75",
                                 "md:ml-17 lg:ml-75",
                             ),
-                            overlay &&
-                                "relative overflow-hidden max-h-dvh",
                         )}
                     >
                         <PageCrumbs
@@ -79,7 +75,6 @@ const DashboardShell = ({
                             className="relative z-40 -mb-3 md:-mb-[1.25dvw]"
                         />
                         {children}
-                        {overlay}
                     </div>
                     <div className="md:hidden">{bottomBar}</div>
                 </div>

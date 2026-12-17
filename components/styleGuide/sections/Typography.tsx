@@ -15,7 +15,7 @@ const Typography = () => (
         title="Typography"
         intro={
             <>
-                Seven semantic steps, declared in <Code>@layer components</Code> in{" "}
+                Eight semantic steps, declared in <Code>@layer components</Code> in{" "}
                 <Code>app/globals.css</Code>. Each one bundles a family, a fluid{" "}
                 <Code>clamp()</Code> size and a line height, so picking a step
                 picks all three. Always use a step — never a raw{" "}
@@ -42,6 +42,11 @@ const Typography = () => (
                     usage="Section headings within a page. Lora Regular, 24px → 30px."
                 />
                 <TypeSpecimen
+                    className="text-title font-semibold"
+                    sample="Good afternoon, Harrison"
+                    usage="The dashboard hero greeting, set in font-semibold. Sits between heading and subheading so it leads without competing with the lesson time. Lora Regular, 20px → 26px."
+                />
+                <TypeSpecimen
                     className="text-subheading"
                     sample="Workspace details"
                     usage="Card titles, modal titles, sub-section headings. Lora Regular, 18px → 22px."
@@ -66,7 +71,7 @@ const Typography = () => (
 
         <Block
             title="Families"
-            description="Three faces are loaded as @font-face from /public/fonts: Poppins Regular, Poppins Bold (as its own PoppinsBold family) and Lora Regular, plus Geist via next/font as the --font-sans fallback on <html>. There are no other weights or italics, so weight utilities and italic only make the browser fake them; reach for font-poppins-bold instead."
+            description="Three faces are loaded as @font-face from /public/fonts: Poppins Regular, Poppins Bold (as its own PoppinsBold family) and Lora at four weights (Regular 400, Medium 500, SemiBold 600, Bold 700, one family), plus Geist via next/font as the --font-sans fallback on <html>. On a Lora step, font-medium / font-semibold / font-bold select the real file. Poppins has no weights beyond its two families and there are no italics, so on Poppins text weight utilities and italic only make the browser fake them; reach for font-poppins-bold instead."
         >
             <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-1">
@@ -89,7 +94,7 @@ const Typography = () => (
                         Lora — carried by every heading step, from{" "}
                         <Code>text-hero</Code> down to{" "}
                         <Code>text-subheading</Code>, and by the navbar
-                        wordmark. Registered at 400 only.
+                        wordmark. Registered at 400, 500, 600 and 700. The wordmarks in the navbar and sidebar and the dashboard greeting use font-semibold; the home hero headline stays at 400.
                     </p>
                 </div>
             </div>

@@ -99,3 +99,66 @@ export const planFactsLine = (entitlements: PlanEntitlements): string => {
     const days = Math.round(entitlements.retentionMs / DAY_MS);
     return `Up to ${entitlements.maxWorkspaceMembers} people per lesson · boards kept for ${plural(days, "day")}`;
 };
+
+export type UsageWarning = {
+    text: string;
+    atLimit: boolean;
+};
+
+const NEAR_LIMIT_RATIO = 0.8;
+
+const workspaceWarning = (
+    entitlements: PlanEntitlements,
+    usage: PlanUsage | null,
+): UsageWarning | null => {
+    const limit = entitlements.workspacesPerMonth;
+    if (limit === null) return null;
+
+    const used = usage?.workspacesThisMonth ?? 0;
+    const resets = resetLabel(usage?.periodEnd);
+
+    if (used >= limit)
+        return {
+            text: `Workspace limit reached · resets ${resets}`,
+            atLimit: true,
+        };
+    if (fill(used, limit) >= NEAR_LIMIT_RATIO)
+        return {
+            text: `${plural(limit - used, "workspace")} left this month · resets ${resets}`,
+            atLimit: false,
+        };
+    return null;
+};
+
+const studentsWarning = (
+    entitlements: PlanEntitlements,
+    linked: number | null,
+): UsageWarning | null => {
+    const limit = entitlements.maxLinkedStudents;
+    if (limit === null || linked === null) return null;
+
+    if (linked >= limit)
+        return {
+            text: "Student limit reached · remove one to link another",
+            atLimit: true,
+        };
+    if (fill(linked, limit) >= NEAR_LIMIT_RATIO)
+        return {
+            text: `${plural(limit - linked, "student place")} left`,
+            atLimit: false,
+        };
+    return null;
+};
+
+export const resolveUsageWarning = (
+    entitlements: PlanEntitlements,
+    usage: PlanUsage | null,
+    linkedStudents: number | null,
+): UsageWarning | null => {
+    const warnings = [
+        workspaceWarning(entitlements, usage),
+        studentsWarning(entitlements, linkedStudents),
+    ].filter((w): w is UsageWarning => w !== null);
+
+    return warnings.find((w) => w.atLimit) ?? warnings[0] ?? null;
+};

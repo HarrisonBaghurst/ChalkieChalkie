@@ -15,7 +15,8 @@ import { isHost } from "@/lib/workspaceHost";
 import { CollapseState } from "@/lib/sidebarCookie";
 import { TableDensity } from "@/lib/tableDensityCookie";
 import { mapRoomRow, type RoomRow } from "@/lib/workspaceMapping";
-import { ChecklistCounts, resolvePresentation } from "@/lib/gettingStarted";
+import { ChecklistCounts, showChecklist } from "@/lib/gettingStarted";
+import { resolveUsageWarning } from "@/lib/planUsage";
 import { LinkRole } from "@/types/linkTypes";
 import { PlanId } from "@/types/planTypes";
 import { UserRoleProvider } from "@/hooks/useUserRole";
@@ -28,10 +29,8 @@ import PageAction from "./PageAction";
 import Sidebar from "./Sidebar";
 import TabBar from "./mobile/TabBar";
 import DashboardShell from "./DashboardShell";
-import DashboardCardRow from "./DashboardCardRow";
-import GettingStarted, { GettingStartedTakeover } from "./GettingStarted";
-import Next from "./Next";
-import Usage from "./Usage";
+import GettingStarted from "./GettingStarted";
+import DashboardHero from "./DashboardHero";
 import WorkspaceLists from "./WorkspaceLists";
 import { digitSlotsFor } from "./FixedDigits";
 import DashboardSkeleton from "./skeletons/DashboardSkeleton";
@@ -242,8 +241,6 @@ const DashboardClient = ({
         !!user &&
         previousAll.some((w) => isHost(user.id, w) && !w.feedback);
 
-    const nextWorkspace = upcomingAll.find((w) => !!w.startTime) ?? null;
-
     const checklistCounts: ChecklistCounts = {
         linkCount: friends.length,
         workspaceCount: workspaces.length,
@@ -255,27 +252,19 @@ const DashboardClient = ({
 
     const ready = !loading && isLoaded;
 
-    const presentation =
-        role === "admin"
-            ? "hidden"
-            : resolvePresentation("dashboard", checklistCounts);
+    const onboarding =
+        ready && role !== "admin" && showChecklist(checklistCounts);
 
-    const companion =
-        presentation === "card" ? (
-            <GettingStarted
-                role={checklistRole}
-                surface="dashboard"
-                presentation="card"
-                counts={checklistCounts}
-            />
-        ) : presentation === "hidden" && plan.entitlements ? (
-            <Usage
-                entitlements={plan.entitlements}
-                usage={plan.usage}
-                linkedStudents={plan.linkedStudents}
-                planId={planId}
-            />
-        ) : null;
+    const nextWorkspace = upcomingAll.find((w) => !!w.startTime) ?? null;
+
+    const usageWarning =
+        role === "tutor" && plan.entitlements
+            ? resolveUsageWarning(
+                  plan.entitlements,
+                  plan.usage,
+                  plan.linkedStudents,
+              )
+            : null;
 
     const mergeUsers = (incoming: userInfo[]) => {
         setUsersInfo((prev) => {
@@ -314,37 +303,27 @@ const DashboardClient = ({
                     role={serverRole}
                 />
             }
-            overlay={
-                ready && presentation === "page" ? (
-                    <GettingStartedTakeover
-                        role={checklistRole}
-                        surface="dashboard"
-                        counts={checklistCounts}
-                    />
-                ) : null
-            }
         >
+            <DashboardHero
+                ready={ready}
+                role={role}
+                firstName={user?.firstName ?? null}
+                workspace={nextWorkspace}
+                usersMap={usersMap}
+                viewerId={user?.id}
+                warning={usageWarning}
+            />
+            {onboarding && (
+                <GettingStarted
+                    role={checklistRole}
+                    surface="dashboard"
+                    counts={checklistCounts}
+                />
+            )}
             {!ready ? (
                 <DashboardSkeleton />
             ) : (
                 <>
-                    {companion ? (
-                        <DashboardCardRow>
-                            <Next
-                                workspace={nextWorkspace}
-                                usersMap={usersMap}
-                                viewerId={user?.id}
-                                paired
-                            />
-                            {companion}
-                        </DashboardCardRow>
-                    ) : (
-                        <Next
-                            workspace={nextWorkspace}
-                            usersMap={usersMap}
-                            viewerId={user?.id}
-                        />
-                    )}
                     <WorkspaceLists
                         upcoming={upcomingFiltered}
                         previous={previousFiltered}

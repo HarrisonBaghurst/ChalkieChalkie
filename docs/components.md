@@ -25,8 +25,7 @@ components/
                             keep committing locally behind it
   dashboard/
     DashboardClient.tsx   ← data fetching, filter state, role gating
-      └─ DashboardShell   ← Sidebar (md+) / Navbar + TabBar swap, and the content column;
-         │                  takes an `overlay` slot rendered inside that column
+      └─ DashboardShell   ← Sidebar (md+) / Navbar + TabBar swap, and the content column
            ├─ Sidebar.tsx      ← navigation only: wordmark, Navigation, Account pinned to the
            │                     foot, and the edge collapse button
            ├─ PageAction.tsx   ← the page's one action at md+ (see Dashboard Actions); mounts
@@ -36,16 +35,13 @@ components/
            │                     brand root the shell prepends. No page draws its own
            │                     heading (see Page Crumbs in Dashboard)
            ├─ cardSurface.ts   ← PANEL_SURFACE / ACTIVE_SURFACE, the two dashboard card
-           │                     fills. Lives apart from both callers because
-           │                     GettingStarted already imports from Next
-           ├─ Next.tsx         ← the next upcoming lesson; also owns nextCardWidth and
-           │                     dashboardCardRow, the widths GettingStarted pairs against
-           ├─ GettingStarted   ← the onboarding checklist (see Getting-started Checklist in
-           │                     Dashboard); page/card/hidden, derived from three counts.
-           │                     Also exports GettingStartedTakeover, the dimmed `page`
-           │                     overlay that goes into DashboardShell's overlay slot
-           ├─ DashboardCardRow ← the flex row pairing Next with GettingStarted; exists only
-           │                     because DashboardClient sits above the collapse context
+           │                     fills
+           ├─ DashboardHero    ← the gradient banner topping /dashboard: greeting, next
+           │                     lesson and Join, and a strip for
+           │                     a plan warning (see Dashboard Hero in Dashboard)
+           ├─ GettingStarted   ← the onboarding step breadcrumbs under the hero (and atop
+           │                     connections) until the first lesson runs (see
+           │                     Getting-started Steps in Dashboard)
            ├─ Filters.tsx      ← the collaborator popover on its own; the bar it
            │                     sits in is WorkspaceControls (tabs, search,
            │                     clear, DensityMenu), rendered twice — once for

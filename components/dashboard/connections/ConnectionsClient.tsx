@@ -8,13 +8,13 @@ import { CollapseState } from "@/lib/sidebarCookie";
 import { TableDensity } from "@/lib/tableDensityCookie";
 import { DASHBOARD_GRACE_MS } from "@/lib/dashboardFilters";
 import { mapRoomRow, type RoomRow } from "@/lib/workspaceMapping";
-import { ChecklistCounts, resolvePresentation } from "@/lib/gettingStarted";
+import { ChecklistCounts, showChecklist } from "@/lib/gettingStarted";
 import { LinkRole, LinkSummary } from "@/types/linkTypes";
 import { UserRole } from "@/types/userTypes";
 import DashboardShell from "../DashboardShell";
 import Sidebar from "../Sidebar";
 import TabBar from "../mobile/TabBar";
-import GettingStarted, { GettingStartedTakeover } from "../GettingStarted";
+import GettingStarted from "../GettingStarted";
 import ConnectionsList from "../mobile/ConnectionsList";
 import ConnectionsSkeleton from "../skeletons/ConnectionsSkeleton";
 import ConnectionsTable from "./ConnectionsTable";
@@ -198,9 +198,7 @@ const ConnectionsClient = ({
         hasPlan,
     };
 
-    const presentation = isUnsupportedRole
-        ? "hidden"
-        : resolvePresentation("connections", checklistCounts);
+    const onboarding = !isUnsupportedRole && showChecklist(checklistCounts);
 
     const ready = !loading && isLoaded;
 
@@ -219,15 +217,6 @@ const ConnectionsClient = ({
                 bottomBar={
                     <TabBar role={serverRole} onLinked={handleLinked} />
                 }
-                overlay={
-                    ready && presentation === "page" ? (
-                        <GettingStartedTakeover
-                            role={linkRole}
-                            surface="connections"
-                            counts={checklistCounts}
-                        />
-                    ) : null
-                }
             >
                 {!ready ? (
                     <ConnectionsSkeleton />
@@ -239,11 +228,10 @@ const ConnectionsClient = ({
                     </div>
                 ) : (
                     <>
-                        {presentation === "card" && (
+                        {onboarding && (
                             <GettingStarted
                                 role={linkRole}
                                 surface="connections"
-                                presentation="card"
                                 counts={checklistCounts}
                             />
                         )}

@@ -115,23 +115,20 @@ The write-time member cap only binds when a workspace is written. A downgrade le
 
 ## Client plumbing
 
-Entitlements are resolved server-side in `app/dashboard/page.tsx` and passed to `DashboardClient`, which publishes them through `hooks/useEntitlements.tsx`. A context rather than props because `WorkspaceModal` is rendered from four places (`Sidebar`, `TabBar`, `WorkspaceTableRow`, `mobile/WorkspaceRow`).
+Entitlements are resolved server-side by `resolveEntitlementsState` in `lib/serverEntitlementsState.ts`, called from `app/dashboard/page.tsx` (and from the settings page for its Usage card), and passed to `DashboardClient`, which publishes them through `hooks/useEntitlements.tsx`. A context rather than props because `WorkspaceModal` is rendered from four places (`Sidebar`, `TabBar`, `WorkspaceTableRow`, `mobile/WorkspaceRow`).
 
-`EntitlementsState` carries three things: `entitlements`, `usage` (the `workspaces_created` counter for the current period) and `linkedStudents` (the active `tutor_links` count, resolved by `countActiveStudentLinks` and only when entitlements exist). The dashboard's usage card is the first consumer of the latter two — see [docs/dashboard.md](dashboard.md) for when it renders and why it never counts `friends.length`.
+`EntitlementsState` carries three things: `entitlements`, `usage` (the `workspaces_created` counter for the current period) and `linkedStudents` (the active `tutor_links` count, resolved by `countActiveStudentLinks` and only when entitlements exist). Settings' Usage card and the dashboard hero's plan warning consume the latter two — see [docs/dashboard.md](dashboard.md) for when each renders and why neither counts `friends.length`.
 
 The numbers do reach the browser — the picker renders `2 / 2` and `ScheduleStep` needs `leadMs` for its opens-immediately notice. **That is display, not authority**: editing them in devtools achieves nothing, because create, PATCH and redeem all re-check. What must never reach the client is the _table_ of all three tiers.
 
 `ENVIRONMENT=testing` renders the dashboard from `data/testWorkspaces.json` against a fixed `TEST_LIMITS`, not a plan lookup — the test path has no real user to resolve.
 
-### The tier badge on the usage card
+### The tier badge
 
-`Usage` renders the tier as a `highlight` `Badge` opposite the "Your plan" heading. `highlight` was added to `components/ui/badge.tsx` for this: a solid `bg-brand` fill under `text-background` text, no border of its own, and the same tag-tier rounding every other variant carries. It is the only variant that _fills_ with a chromatic colour rather than tinting one — `destructive` and `success` sit at `/15` behind their own text colour — so it is the loudest label in the set. It travels as a `planId` prop through `DashboardClient`, **not through `useEntitlements`**, because `EntitlementsState` carries only numbers — the tier name is not one of them. `app/dashboard/page.tsx` is the only page that resolves it; nothing on `/dashboard/connections` names a tier.
+The tier renders as a `highlight` `Badge` on the Current plan row in Settings' Plan and billing card. `highlight` was added to `components/ui/badge.tsx` for it: a solid `bg-brand` fill under `text-background` text, no border of its own, and the same tag-tier rounding every other variant carries. It is the only variant that _fills_ with a chromatic colour rather than tinting one — `destructive` and `success` sit at `/15` behind their own text colour — so it is the loudest label in the set. The dashboard no longer names a tier; `DashboardClient` still takes `planId`, but only for the checklist's `hasPlan`.
 
-- **`grantedPlanForUser` is the resolver**, not `entitlementsForUser` — the latter discards `userPlan.plan` and returns only numbers. It applies the same `statusGrantsEntitlements` filter, so `past_due` and `cancelled` render no badge at all. A visible badge therefore always means a plan that currently works; it must never sit above a create button that 403s.
-- It shares `getUserPlan`'s React `cache()`, so resolving tier and entitlements on the same render is still one query.
+- **`grantedPlanForUser` is the resolver** on `/dashboard`, not `entitlementsForUser` — the latter discards `userPlan.plan` and returns only numbers. It applies the same `statusGrantsEntitlements` filter, and shares `getUserPlan`'s React `cache()`, so resolving tier and entitlements on the same render is still one query.
 - `PLAN_LABELS` in `lib/plans/labels.ts` maps `professional` to the short **"Pro"**. That file is deliberately **not** `server-only` — it holds display names, no entitlement values, and the client needs it.
-- Students and admins have no plan row, so the fallback covers them without a role check — and the card itself never renders for them, since the gate is `entitlements !== null`.
-- The same `planId` decides whether "Change plan" appears at all; see [docs/dashboard.md](dashboard.md) for why Professional gets no button.
 
 ## Stripe
 

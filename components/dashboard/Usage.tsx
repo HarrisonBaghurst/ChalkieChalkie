@@ -1,19 +1,11 @@
-"use client";
-
-import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { PLAN_LABELS } from "@/lib/plans/labels";
-import { planFactsLine, resolveUsageMeters, UsageMeter } from "@/lib/planUsage";
-import { PlanEntitlements, PlanId, PlanUsage } from "@/types/planTypes";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { PANEL_CLASS } from "./GettingStarted";
+import { resolveUsageMeters, UsageMeter } from "@/lib/planUsage";
+import { PlanEntitlements, PlanUsage } from "@/types/planTypes";
 
 type UsageProps = {
     entitlements: PlanEntitlements;
     usage: PlanUsage | null;
     linkedStudents: number | null;
-    planId?: PlanId | null;
 };
 
 const Meter = ({ meter }: { meter: UsageMeter }) => (
@@ -51,39 +43,14 @@ const Meter = ({ meter }: { meter: UsageMeter }) => (
     </div>
 );
 
-const Usage = ({ entitlements, usage, linkedStudents, planId }: UsageProps) => {
+const Usage = ({ entitlements, usage, linkedStudents }: UsageProps) => {
     const meters = resolveUsageMeters(entitlements, usage, linkedStudents);
 
     return (
-        <div className={cn(PANEL_CLASS, "flex-1 min-w-0")}>
-            <div className="flex items-center justify-between gap-3">
-                <p className="text-caption font-poppins-regular">Your plan</p>
-                {planId && (
-                    <Badge variant="highlight">{PLAN_LABELS[planId]}</Badge>
-                )}
-            </div>
-
-            <div className="flex flex-col gap-5">
-                {meters.map((meter) => (
-                    <Meter key={meter.key} meter={meter} />
-                ))}
-            </div>
-
-            <div className="mt-auto flex flex-col gap-3 border-t border-foreground-third/25 pt-5">
-                <p className="text-caption text-foreground-third">
-                    {planFactsLine(entitlements)}
-                </p>
-                {planId !== "professional" && (
-                    <Button
-                        asChild
-                        variant="outline"
-                        size="default"
-                        className="w-full"
-                    >
-                        <Link href="/pricing">Change plan</Link>
-                    </Button>
-                )}
-            </div>
+        <div className="flex flex-col gap-5">
+            {meters.map((meter) => (
+                <Meter key={meter.key} meter={meter} />
+            ))}
         </div>
     );
 };

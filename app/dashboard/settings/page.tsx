@@ -3,6 +3,7 @@ import { accountLosses } from "@/lib/deleteAccount";
 import { reportError } from "@/lib/errorResponse";
 import { statusGrantsEntitlements } from "@/lib/plans/entitlements";
 import { readPlanRow } from "@/lib/plans/planRow";
+import { resolveEntitlementsState } from "@/lib/serverEntitlementsState";
 import { getUserRole } from "@/lib/serverRole";
 import { readSidebarCookie } from "@/lib/serverSidebarCookie";
 import { readTableDensityCookie } from "@/lib/serverTableDensityCookie";
@@ -54,12 +55,13 @@ const resolveSettings = async (
 ): Promise<SettingsData | null> => {
     if (!role || role === "admin") return null;
 
-    const [row, losses] = await Promise.all([
+    const [row, losses, usage] = await Promise.all([
         readPlanRow(userId),
         resolveLosses(userId),
+        resolveEntitlementsState(userId),
     ]);
 
-    return { plan: summarise(row), losses };
+    return { plan: summarise(row), losses, usage };
 };
 
 const page = async () => {

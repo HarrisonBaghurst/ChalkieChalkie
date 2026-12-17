@@ -3,18 +3,12 @@ import testWorkspaces from "@/data/testWorkspaces.json";
 import { EntitlementsState } from "@/hooks/useEntitlements";
 import { UserRole, Workspace, userInfo } from "@/types/userTypes";
 import { auth, clerkClient } from "@clerk/nextjs/server";
-import {
-    entitlementsForUser,
-    getUserPlan,
-    grantedPlanForUser,
-} from "@/lib/serverPlan";
+import { grantedPlanForUser } from "@/lib/serverPlan";
+import { resolveEntitlementsState } from "@/lib/serverEntitlementsState";
 import { getUserRole } from "@/lib/serverRole";
-import { countActiveStudentLinks } from "@/lib/links";
-import { reportError } from "@/lib/errorResponse";
 import { PlanId } from "@/types/planTypes";
 import { readSidebarCookie } from "@/lib/serverSidebarCookie";
 import { readTableDensityCookie } from "@/lib/serverTableDensityCookie";
-import { readUsage, usagePeriod } from "@/lib/usage";
 import { scheduleWindow } from "@/lib/workspaceLifecycle";
 
 const TEST_LIMITS = {
@@ -33,35 +27,11 @@ const resolveRole = async (): Promise<UserRole | undefined> => {
     }
 };
 
-const resolveLinkedStudents = async (
-    userId: string,
-): Promise<number | null> => {
-    try {
-        return await countActiveStudentLinks(userId);
-    } catch (err) {
-        await reportError("dashboard:linked-students", err, undefined, userId);
-        return null;
-    }
-};
-
 const resolvePlan = async (): Promise<EntitlementsState> => {
     const { userId } = await auth();
     if (!userId)
         return { entitlements: null, usage: null, linkedStudents: null };
-
-    const [entitlements, userPlan] = await Promise.all([
-        entitlementsForUser(userId),
-        getUserPlan(userId),
-    ]);
-
-    const [usage, linkedStudents] = await Promise.all([
-        usagePeriod(userId, userPlan).then((period) =>
-            readUsage(userId, period),
-        ),
-        entitlements ? resolveLinkedStudents(userId) : null,
-    ]);
-
-    return { entitlements, usage, linkedStudents };
+    return resolveEntitlementsState(userId);
 };
 
 const resolvePlanId = async (): Promise<PlanId | null> => {

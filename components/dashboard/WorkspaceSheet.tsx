@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import UserAvatar from "@/components/UserAvatar";
 import { TOOLBAR_CONTROL_HEIGHT } from "./toolbarControl";
+import JoinWorkspaceButton from "./JoinWorkspaceButton";
 
 type WorkspaceSheetProps = {
     open: boolean;
@@ -40,7 +41,7 @@ type WorkspaceSheetProps = {
 const SECTION_CLASS = "flex flex-col gap-3 py-6 first:pt-0 last:pb-0";
 
 const FOOTER_BUTTON_CLASS = cn(
-    "flex-1 px-5 text-small",
+    "w-full px-5 text-small",
     TOOLBAR_CONTROL_HEIGHT,
 );
 
@@ -181,14 +182,17 @@ const WorkspaceSheet = ({
                 </SheetBody>
 
                 <SheetFooter className="gap-5 pt-4">
-                    <div className="flex gap-3">
-                        <Button
-                            className={FOOTER_BUTTON_CLASS}
-                            disabled={!!joinDenial}
-                            onClick={onJoin}
-                        >
-                            {joinDenial ?? "Join workspace"}
-                        </Button>
+                    <div
+                        className={cn(
+                            "grid gap-3",
+                            canManage ? "grid-cols-2" : "grid-cols-1",
+                        )}
+                    >
+                        <JoinWorkspaceButton
+                            denial={joinDenial}
+                            onJoin={onJoin}
+                            className="min-w-0"
+                        />
                         {canManage && (
                             <Button
                                 variant="outline"

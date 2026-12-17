@@ -21,7 +21,7 @@ const Navbar = () => {
         : undefined;
 
     const wordmark = (
-        <p className="text-subheading text-foreground">Chalkie Chalkie</p>
+        <p className="text-subheading font-semibold text-foreground">Chalkie Chalkie</p>
     );
 
     const loginLink = (

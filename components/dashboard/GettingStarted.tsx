@@ -1,153 +1,108 @@
 "use client";
 
 import Link from "next/link";
-import { CheckIcon } from "lucide-react";
+import { ChevronRightIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import {
     ChecklistCounts,
-    ChecklistPresentation,
     ChecklistRow,
     ChecklistSurface,
     resolveChecklist,
 } from "@/lib/gettingStarted";
 import { LinkRole } from "@/types/linkTypes";
-import { useSidebarCollapse } from "./sidebarCollapse";
-import { PANEL_SURFACE } from "./cardSurface";
-import { nextCardWidth } from "./Next";
 
 type GettingStartedProps = {
     role: LinkRole;
     surface: ChecklistSurface;
-    presentation: Exclude<ChecklistPresentation, "hidden">;
     counts: ChecklistCounts;
+    className?: string;
 };
 
-export const PANEL_CLASS = cn(PANEL_SURFACE, "flex flex-col gap-6");
-
-const ChecklistItem = ({
+const Step = ({
     row,
     index,
+    current,
 }: {
     row: ChecklistRow;
     index: number;
+    current: boolean;
 }) => {
-    const actionable = !!row.href;
-
-    const content = (
-        <>
-            <div
-                className={cn(
-                    "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border text-caption font-poppins-bold",
-                    row.done
-                        ? "border-foreground text-foreground"
-                        : "border-foreground-third text-foreground-third",
-                )}
-            >
-                {row.done ? <CheckIcon className="size-4" /> : index + 1}
-            </div>
-            <div className="flex min-w-0 flex-col items-start gap-2">
-                <p
-                    className={cn(
-                        "text-body",
-                        row.done ? "text-foreground-third" : "text-foreground",
-                    )}
-                >
-                    {row.title}
-                </p>
-                <p className="text-caption text-foreground-third">{row.body}</p>
-            </div>
-        </>
+    const marker = (
+        <span
+            className={cn(
+                "flex size-5 shrink-0 items-center justify-center rounded-full border text-caption",
+                current
+                    ? "border-foreground text-foreground"
+                    : "border-foreground-third text-foreground-third",
+            )}
+        >
+            {index + 1}
+        </span>
     );
 
-    if (!actionable) {
-        return <div className="flex gap-4 p-4 radius-control">{content}</div>;
+    const label = (
+        <span
+            className={cn(
+                "text-small",
+                row.done && "text-foreground-third line-through",
+                current && "font-poppins-bold text-foreground",
+                !row.done && !current && "text-foreground-second",
+            )}
+        >
+            {row.title}
+        </span>
+    );
+
+    if (row.href) {
+        return (
+            <Link
+                href={row.href}
+                aria-current="step"
+                className="flex items-center gap-2 radius-tag outline-none underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+                {marker}
+                {label}
+            </Link>
+        );
     }
 
     return (
-        <Link
-            href={row.href!}
-            aria-label={row.cta}
-            className="group/row flex gap-4 p-4 radius-control outline-none transition-colors hover:bg-card-background-hover focus-visible:ring-3 focus-visible:ring-ring/50"
+        <span
+            aria-current={current ? "step" : undefined}
+            className="flex items-center gap-2"
         >
-            {content}
-        </Link>
+            {marker}
+            {label}
+        </span>
     );
 };
 
 const GettingStarted = ({
     role,
     surface,
-    presentation,
     counts,
+    className,
 }: GettingStartedProps) => {
-    const { collapsed } = useSidebarCollapse();
-
-    const rows = resolveChecklist(role, surface, presentation, counts);
-
-    const width =
-        presentation === "page"
-            ? "w-fit p-6 md:p-12"
-            : surface === "connections"
-              ? nextCardWidth(collapsed)
-              : "flex-1 min-w-0";
+    const rows = resolveChecklist(role, surface, counts);
+    const next = rows.findIndex((row) => !row.done);
 
     return (
-        <div className={cn(PANEL_CLASS, width)}>
-            {presentation === "page" ? (
-                <div className="flex flex-col gap-1">
-                    <p className="text-heading font-poppins-bold">
-                        Getting started
-                    </p>
-                    <p className="text-foreground-third">
-                        {`${rows.length} steps before your first lesson.`}
-                    </p>
-                </div>
-            ) : (
-                <p className="text-caption font-poppins-regular">
-                    Getting started
-                </p>
-            )}
-
-            <div className="-m-4 flex flex-col gap-0">
+        <nav aria-label="Getting started" className={className}>
+            <ol className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 {rows.map((row, index) => (
-                    <ChecklistItem key={row.title} row={row} index={index} />
+                    <li key={row.title} className="flex items-center gap-3">
+                        {index > 0 && (
+                            <ChevronRightIcon
+                                aria-hidden
+                                className="size-4 text-foreground-third"
+                            />
+                        )}
+                        <Step row={row} index={index} current={index === next} />
+                    </li>
                 ))}
-            </div>
-
-            {role === "student" && counts.linkCount === 0 && (
-                <div className="mt-auto flex flex-col gap-2 border-t border-foreground-third/25 pt-5">
-                    <Button
-                        asChild
-                        variant="outline"
-                        size="default"
-                        className="w-full"
-                    >
-                        <Link href="/pricing">Upgrade to a tutor account</Link>
-                    </Button>
-                </div>
-            )}
-        </div>
+            </ol>
+        </nav>
     );
 };
-
-type GettingStartedTakeoverProps = Omit<GettingStartedProps, "presentation">;
-
-export const GettingStartedTakeover = ({
-    role,
-    surface,
-    counts,
-}: GettingStartedTakeoverProps) => (
-    <div className="absolute inset-0 z-30 overflow-y-auto overscroll-contain bg-background/80 duration-200 animate-in fade-in-0">
-        <div className="flex min-h-full items-center justify-center p-4">
-            <GettingStarted
-                role={role}
-                surface={surface}
-                presentation="page"
-                counts={counts}
-            />
-        </div>
-    </div>
-);
 
 export default GettingStarted;

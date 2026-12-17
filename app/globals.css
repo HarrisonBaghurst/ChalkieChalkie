@@ -26,6 +26,30 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Lora";
+    src: url("/fonts/Lora-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lora";
+    src: url("/fonts/Lora-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Lora";
+    src: url("/fonts/Lora-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     /* ── Semantic colour tokens ──────────────────────────────────────────
        Surfaces (dark → light):
@@ -259,6 +283,12 @@
         font-weight: 400;
         font-size: clamp(1.5rem, 1.41rem + 0.38vw, 1.875rem); /* 24px → 30px */
         line-height: 1.1;
+    }
+    .text-title {
+        font-family: "Lora";
+        font-weight: 400;
+        font-size: clamp(1.25rem, 1.16rem + 0.38vw, 1.625rem); /* 20px → 26px */
+        line-height: 1.15;
     }
     .text-subheading {
         font-family: "Lora";

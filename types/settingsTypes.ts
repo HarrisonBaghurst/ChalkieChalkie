@@ -1,3 +1,4 @@
+import type { EntitlementsState } from "@/hooks/useEntitlements";
 import { PlanId, PlanStatus } from "@/types/planTypes";
 
 export type AccountLosses = {
@@ -24,4 +25,5 @@ export type PlanSummary = {
 export type SettingsData = {
     plan: PlanSummary;
     losses: AccountLosses | null;
+    usage: EntitlementsState;
 };
