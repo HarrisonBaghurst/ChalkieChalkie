@@ -50,7 +50,8 @@ components/
            │    └─ WorkspaceTable + WorkspaceTableRow (+ RowActionsMenu, HoldMenuItem, WorkspaceSheet)
            ├─ DataTable.tsx    ← the one table shell (see Data Table below), with
            │                     DataTableRow; used by both tables and both skeletons
-           ├─ WorkspaceModal   ← create/edit, steps in workspaceModalSteps/
+           ├─ WorkspaceModal   ← create/edit, steps in workspaceModalSteps/ (Details, When,
+           │                     Who, Feedback); delete is HoldButton (see Workspace Modal)
            ├─ mobile/          ← the sub-md surface: TabBar (bottom nav + a floating button
            │                     carrying the same one action), WorkspaceList/WorkspaceRow
            │                     + WorkspaceDetailSheet, ConnectionsList/ConnectionRow,

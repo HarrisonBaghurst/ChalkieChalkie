@@ -25,6 +25,8 @@ import {
     type EntitlementsState,
 } from "@/hooks/useEntitlements";
 import { useNow } from "@/hooks/useNow";
+import { UsualTimesProvider } from "@/hooks/useUsualTimes";
+import { usualStartTimes } from "@/lib/usualTimes";
 import PageAction from "./PageAction";
 import Sidebar from "./Sidebar";
 import TabBar from "./mobile/TabBar";
@@ -162,6 +164,11 @@ const DashboardClient = ({
 
         load();
     }, [isLoaded, isSignedIn, role, testData]);
+
+    const usualTimes = useMemo(
+        () => usualStartTimes(workspaces),
+        [workspaces],
+    );
 
     const usersMap = useMemo(
         () => Object.fromEntries(usersInfo.map((u) => [u.id, u])),
@@ -362,7 +369,9 @@ const DashboardClient = ({
 
     return (
         <UserRoleProvider value={role}>
-            <EntitlementsProvider value={plan}>{shell}</EntitlementsProvider>
+            <EntitlementsProvider value={plan}>
+                <UsualTimesProvider value={usualTimes}>{shell}</UsualTimesProvider>
+            </EntitlementsProvider>
         </UserRoleProvider>
     );
 };

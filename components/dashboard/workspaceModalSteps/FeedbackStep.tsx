@@ -10,6 +10,7 @@ const FeedbackStep = ({ feedback, onChange }: FeedbackStepProps) => {
     return (
         <Textarea
             id="workspace-feedback"
+            variant="control"
             label="Post-session feedback"
             value={feedback}
             onChange={(e) => onChange(e.target.value)}

@@ -2,24 +2,25 @@ import React from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-type BasicsStepProps = {
+type DetailsStepProps = {
     title: string;
     description: string;
     onTitleChange: (value: string) => void;
     onDescriptionChange: (value: string) => void;
 };
 
-const BasicsStep = ({
+const DetailsStep = ({
     title,
     description,
     onTitleChange,
     onDescriptionChange,
-}: BasicsStepProps) => {
+}: DetailsStepProps) => {
     return (
         <div className="flex flex-col gap-6">
             <Input
                 id="workspace-title"
                 type="text"
+                variant="control"
                 label="Title"
                 value={title}
                 onChange={(e) => onTitleChange(e.target.value)}
@@ -27,6 +28,7 @@ const BasicsStep = ({
             />
             <Textarea
                 id="workspace-description"
+                variant="control"
                 label="Description"
                 value={description}
                 onChange={(e) => onDescriptionChange(e.target.value)}
@@ -37,4 +39,4 @@ const BasicsStep = ({
     );
 };
 
-export default BasicsStep;
+export default DetailsStep;

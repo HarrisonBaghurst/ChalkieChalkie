@@ -6,14 +6,14 @@ import { toast } from "sonner";
 import { userInfo, Workspace } from "@/types/userTypes";
 import { mapRoomRow, type RoomRow } from "@/lib/workspaceMapping";
 import { responseDenialCopy } from "@/lib/planDenialCopy";
-import { startTimeLockReason } from "@/lib/workspaceLifecycle";
+import { isStartTimeLocked } from "@/lib/workspaceLifecycle";
 import { requestWorkspaceDelete } from "@/lib/requestWorkspaceDelete";
 import { useEntitlements } from "@/hooks/useEntitlements";
-import BasicsStep from "./workspaceModalSteps/BasicsStep";
-import ScheduleStep from "./workspaceModalSteps/ScheduleStep";
-import TeamStep from "./workspaceModalSteps/TeamStep";
+import DetailsStep from "./workspaceModalSteps/DetailsStep";
+import WhenStep from "./workspaceModalSteps/WhenStep";
+import WhoStep from "./workspaceModalSteps/WhoStep";
 import FeedbackStep from "./workspaceModalSteps/FeedbackStep";
-import ReviewStep from "./workspaceModalSteps/ReviewStep";
+import HoldButton from "./HoldButton";
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
@@ -26,13 +26,22 @@ import { XIcon } from "lucide-react";
 
 export type WorkspaceModalMode =
     | { kind: "create" }
-    | { kind: "edit"; workspace: Workspace; collaborators: userInfo[] };
+    | {
+          kind: "edit";
+          workspace: Workspace;
+          collaborators: userInfo[];
+          past: boolean;
+      };
+
+export type WorkspaceModalStep = "details" | "when" | "who" | "feedback";
+
+export const FEEDBACK_STEP: WorkspaceModalStep = "feedback";
 
 type WorkspaceModalProps = {
     open: boolean;
     mode: WorkspaceModalMode;
     friends: userInfo[];
-    initialStep?: number;
+    initialStep?: WorkspaceModalStep;
     onClose: () => void;
     onSubmitted: (workspace: Workspace, collaborators: userInfo[]) => void;
     onDeleted: (workspaceId: string) => void;
@@ -46,15 +55,22 @@ type FormData = {
     feedback: string;
 };
 
-const STEPS = [
-    { id: 1, label: "Basics" },
-    { id: 2, label: "Schedule" },
-    { id: 3, label: "Team" },
-    { id: 4, label: "Feedback" },
-    { id: 5, label: "Review" },
-] as const;
+const STEP_LABELS: Record<WorkspaceModalStep, string> = {
+    details: "Details",
+    when: "When",
+    who: "Who",
+    feedback: "Feedback",
+};
 
-export const FEEDBACK_STEP = STEPS.findIndex((s) => s.label === "Feedback") + 1;
+const stepsFor = (mode: WorkspaceModalMode): WorkspaceModalStep[] => {
+    if (mode.kind === "create") return ["details", "when", "who"];
+    return [
+        "details",
+        ...(isStartTimeLocked(mode.workspace) ? [] : ["when" as const]),
+        "who",
+        ...(mode.past ? ["feedback" as const] : []),
+    ];
+};
 
 const emptyForm: FormData = {
     title: "",
@@ -102,18 +118,19 @@ const WorkspaceModal = (props: WorkspaceModalProps) => {
 const WorkspaceModalContent = ({
     mode,
     friends,
-    initialStep = 1,
+    initialStep = "details",
     onClose,
     onSubmitted,
     onDeleted,
 }: WorkspaceModalProps) => {
     const { user } = useUser();
     const { entitlements } = useEntitlements();
-    const [step, setStep] = useState(initialStep);
+    const [steps] = useState(() => stepsFor(mode));
+    const [index, setIndex] = useState(() =>
+        Math.max(0, steps.indexOf(initialStep)),
+    );
     const [form, setForm] = useState<FormData>(() => initialForm(mode, user));
     const [submitting, setSubmitting] = useState(false);
-    const [confirmingDelete, setConfirmingDelete] = useState(false);
-    const [deleting, setDeleting] = useState(false);
 
     const handleSubmit = async () => {
         if (!user || submitting) return;
@@ -173,78 +190,40 @@ const WorkspaceModalContent = ({
     };
 
     const handleDelete = async () => {
-        if (mode.kind !== "edit" || deleting) return;
-        setDeleting(true);
+        if (mode.kind !== "edit") return;
         const deleted = await requestWorkspaceDelete(mode.workspace.id);
-        setDeleting(false);
         if (!deleted) return;
         onDeleted(mode.workspace.id);
         onClose();
     };
 
-    const isFinalStep = step === STEPS.length;
-    const isFirstStep = step === 1;
+    const step = steps[index];
+    const isFirstStep = index === 0;
+    const isFinalStep = index === steps.length - 1;
+    const isEdit = mode.kind === "edit";
 
-    const lockReason =
-        mode.kind === "edit" ? startTimeLockReason(mode.workspace) : null;
+    const saveLabel = submitting ? "Saving..." : isEdit ? "Save" : "Create";
 
     return (
         <Dialog open onOpenChange={(next) => !next && onClose()}>
             <DialogContent
                 showCloseButton={false}
                 mobileFullScreen
-                className="md:h-[80dvh]"
-                // Portaled to the body, but synthetic events bubble along the
-                // React tree, so a click here would reach the row's onClick.
+                className="lg:h-[min(40rem,85dvh)]"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* flex-wrap so the delete-confirmation cluster drops to its
-                    own line rather than overflowing when the title and it
-                    together exceed a phone's width. */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                    <DialogTitle>
-                        {mode.kind === "create"
-                            ? "Create workspace"
-                            : "Edit workspace"}
+                <div className="flex items-center justify-between gap-2">
+                    <DialogTitle className="text-title font-semibold text-foreground">
+                        {isEdit ? "Edit workspace" : "Create workspace"}
                     </DialogTitle>
                     <div className="flex items-center gap-2 md:gap-4">
-                        {mode.kind === "edit" &&
-                            (confirmingDelete ? (
-                                <div className="flex items-center gap-1 text-caption">
-                                    <span className="text-foreground-third">
-                                        Delete this workspace?
-                                    </span>
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={handleDelete}
-                                        disabled={deleting}
-                                        className="text-red-500 hover:text-red-600"
-                                    >
-                                        {deleting ? "Deleting..." : "Delete"}
-                                    </Button>
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() =>
-                                            setConfirmingDelete(false)
-                                        }
-                                        disabled={deleting}
-                                        className="text-foreground-third hover:text-foreground"
-                                    >
-                                        Cancel
-                                    </Button>
-                                </div>
-                            ) : (
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={() => setConfirmingDelete(true)}
-                                    className="text-red-500 hover:text-red-600"
-                                >
-                                    Delete
-                                </Button>
-                            ))}
+                        {isEdit && (
+                            <HoldButton
+                                label="Hold to delete"
+                                busyLabel="Deleting…"
+                                onComplete={handleDelete}
+                            />
+                        )}
                         <DialogClose asChild>
                             <Button
                                 variant="ghost"
@@ -259,14 +238,16 @@ const WorkspaceModalContent = ({
                 </div>
 
                 <Stepper
-                    steps={[...STEPS]}
-                    current={step}
-                    onStepChange={setStep}
+                    steps={steps.map((key, i) => ({
+                        id: i + 1,
+                        label: STEP_LABELS[key],
+                    }))}
+                    current={index + 1}
                 />
 
-                <div className="flex-1 min-h-80 overflow-y-auto -m-1 p-1">
-                    {step === 1 && (
-                        <BasicsStep
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-auto -m-1 p-1">
+                    {step === "details" && (
+                        <DetailsStep
                             title={form.title}
                             description={form.description}
                             onTitleChange={(title) =>
@@ -277,18 +258,17 @@ const WorkspaceModalContent = ({
                             }
                         />
                     )}
-                    {step === 2 && (
-                        <ScheduleStep
+                    {step === "when" && (
+                        <WhenStep
                             value={form.startTime}
-                            lockReason={lockReason}
                             limits={entitlements}
                             onChange={(startTime) =>
                                 setForm((p) => ({ ...p, startTime }))
                             }
                         />
                     )}
-                    {step === 3 && (
-                        <TeamStep
+                    {step === "who" && (
+                        <WhoStep
                             collaborators={form.collaborators}
                             friends={friends}
                             maxMembers={
@@ -299,7 +279,7 @@ const WorkspaceModalContent = ({
                             }
                         />
                     )}
-                    {step === 4 && (
+                    {step === "feedback" && (
                         <FeedbackStep
                             feedback={form.feedback}
                             onChange={(feedback) =>
@@ -307,41 +287,42 @@ const WorkspaceModalContent = ({
                             }
                         />
                     )}
-                    {step === 5 && (
-                        <ReviewStep
-                            title={form.title}
-                            description={form.description}
-                            startTime={form.startTime}
-                            collaborators={form.collaborators}
-                            feedback={form.feedback}
-                        />
-                    )}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-safe">
-                    <Button
-                        onClick={() => setStep((s) => Math.max(1, s - 1))}
-                        disabled={isFirstStep}
-                    >
-                        Back
-                    </Button>
-                    {isFinalStep ? (
-                        <Button onClick={handleSubmit} disabled={submitting}>
-                            {submitting
-                                ? "Saving..."
-                                : mode.kind === "create"
-                                  ? "Create"
-                                  : "Save"}
-                        </Button>
+                <div className="flex items-center justify-between gap-2 pb-safe">
+                    {isFirstStep ? (
+                        <span />
                     ) : (
                         <Button
-                            onClick={() =>
-                                setStep((s) => Math.min(STEPS.length, s + 1))
-                            }
+                            variant="outline"
+                            onClick={() => setIndex((i) => Math.max(0, i - 1))}
                         >
-                            Next
+                            Back
                         </Button>
                     )}
+                    <div className="flex items-center gap-2">
+                        {!isFinalStep && (
+                            <Button
+                                variant={isEdit ? "outline" : "cta"}
+                                onClick={() =>
+                                    setIndex((i) =>
+                                        Math.min(steps.length - 1, i + 1),
+                                    )
+                                }
+                            >
+                                Next
+                            </Button>
+                        )}
+                        {(isFinalStep || isEdit) && (
+                            <Button
+                                variant="cta"
+                                onClick={handleSubmit}
+                                disabled={submitting}
+                            >
+                                {saveLabel}
+                            </Button>
+                        )}
+                    </div>
                 </div>
             </DialogContent>
         </Dialog>

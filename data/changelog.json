@@ -1,8 +1,43 @@
 {
     "title": "Changelog",
-    "currentVersion": "0.3.1",
+    "currentVersion": "0.3.2",
     "intro": "What have we been up to recently? Find out exactly whats changed in in each version below starting from the most recent changes.",
     "entries": [
+        {
+            "version": "0.3.2",
+            "date": "19 December 2026",
+            "overview": "The window for creating and editing a workspace has been rebuilt to be quicker and clearer.",
+            "changes": [
+                {
+                    "tag": "Changed",
+                    "text": "Creating a workspace now takes three steps, Details, When and Who, and the final step creates it. The review step has been removed."
+                },
+                {
+                    "tag": "Added",
+                    "text": "Picking a day now offers Today, Tomorrow, In 1 week and In 2 weeks alongside the full calendar, and picking a time offers the times you usually teach alongside the hour and minute."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "Adding people to a workspace is now a search of your linked students, with everyone already added listed above it."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "Feedback only appears when editing a lesson that has already happened, and Add feedback still takes you straight to it. Lessons whose time can no longer change skip the When step."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "When editing, Save is available on every step, so you can change one thing without stepping through the rest."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "Deleting a workspace from the edit window is now Hold to delete, the same as in the workspace menu."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "The window keeps the same size on every step, Next stands out from Back, and progress is shown as a bar on every screen size, including in the contact form."
+                }
+            ]
+        },
         {
             "version": "0.3.1",
             "date": "16 December 2026",

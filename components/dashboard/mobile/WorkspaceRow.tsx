@@ -13,7 +13,10 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { useNow } from "@/hooks/useNow";
 import UserAvatar from "@/components/UserAvatar";
 import type { WorkspaceBucket } from "../WorkspaceTableRow";
-import WorkspaceModal, { FEEDBACK_STEP } from "../WorkspaceModal";
+import WorkspaceModal, {
+    FEEDBACK_STEP,
+    type WorkspaceModalStep,
+} from "../WorkspaceModal";
 import ReportConcernDialog from "@/components/ReportConcernDialog";
 import WorkspaceDetailSheet from "./WorkspaceDetailSheet";
 
@@ -40,7 +43,7 @@ const WorkspaceRow = ({
     const role = useUserRole();
     const now = useNow();
     const [detailOpen, setDetailOpen] = useState(false);
-    const [modalStep, setModalStep] = useState<number | null>(null);
+    const [modalStep, setModalStep] = useState<WorkspaceModalStep | null>(null);
     const [reporting, setReporting] = useState(false);
 
     const viewerIsHost = !!user && isHost(user.id, workspace);
@@ -123,7 +126,7 @@ const WorkspaceRow = ({
                 canAddFeedback={canAddFeedback}
                 onEdit={() => {
                     setDetailOpen(false);
-                    setModalStep(1);
+                    setModalStep("details");
                 }}
                 onAddFeedback={() => {
                     setDetailOpen(false);
@@ -146,9 +149,14 @@ const WorkspaceRow = ({
             {canManage && (
                 <WorkspaceModal
                     open={modalStep !== null}
-                    mode={{ kind: "edit", workspace, collaborators: participants }}
+                    mode={{
+                        kind: "edit",
+                        workspace,
+                        collaborators: participants,
+                        past: bucket === "previous",
+                    }}
                     friends={friends}
-                    initialStep={modalStep ?? 1}
+                    initialStep={modalStep ?? "details"}
                     onClose={() => setModalStep(null)}
                     onSubmitted={onUpdated}
                     onDeleted={onDeleted}

@@ -119,3 +119,4 @@ function Input({
 }
 
 export { Input, fieldClasses, floatingLabelClasses }
+export type { InputVariant }

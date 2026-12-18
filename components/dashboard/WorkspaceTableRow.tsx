@@ -25,7 +25,10 @@ import { Badge } from "@/components/ui/badge";
 import { DataTableRow } from "./DataTable";
 import ReportConcernDialog from "@/components/ReportConcernDialog";
 import RowActionsMenu from "./RowActionsMenu";
-import WorkspaceModal, { FEEDBACK_STEP } from "./WorkspaceModal";
+import WorkspaceModal, {
+    FEEDBACK_STEP,
+    type WorkspaceModalStep,
+} from "./WorkspaceModal";
 import WorkspaceSheet from "./WorkspaceSheet";
 
 export type WorkspaceBucket = "upcoming" | "previous";
@@ -54,7 +57,7 @@ const WorkspaceTableRow = ({
     const { entitlements } = useEntitlements();
     const now = useNow();
     const [sheetOpen, setSheetOpen] = useState(false);
-    const [modalStep, setModalStep] = useState<number | null>(null);
+    const [modalStep, setModalStep] = useState<WorkspaceModalStep | null>(null);
     const [reporting, setReporting] = useState(false);
 
     const viewerIsHost = !!user && isHost(user.id, workspace);
@@ -99,7 +102,7 @@ const WorkspaceTableRow = ({
         ? getFullName(counterparty) || UNNAMED_USER
         : null;
 
-    const openStep = (step: number) => {
+    const openStep = (step: WorkspaceModalStep) => {
         setSheetOpen(false);
         setModalStep(step);
     };
@@ -220,7 +223,7 @@ const WorkspaceTableRow = ({
                         ? [
                               {
                                   label: "Edit workspace",
-                                  onSelect: () => setModalStep(1),
+                                  onSelect: () => setModalStep("details"),
                               },
                           ]
                         : []),
@@ -254,7 +257,7 @@ const WorkspaceTableRow = ({
                     setSheetOpen(false);
                     join();
                 }}
-                onEdit={() => openStep(1)}
+                onEdit={() => openStep("details")}
                 onAddFeedback={() => openStep(FEEDBACK_STEP)}
                 onReport={() => {
                     setSheetOpen(false);
@@ -265,9 +268,14 @@ const WorkspaceTableRow = ({
             {canManage && (
                 <WorkspaceModal
                     open={modalStep !== null}
-                    mode={{ kind: "edit", workspace, collaborators }}
+                    mode={{
+                        kind: "edit",
+                        workspace,
+                        collaborators,
+                        past: bucket === "previous",
+                    }}
                     friends={friends}
-                    initialStep={modalStep ?? 1}
+                    initialStep={modalStep ?? "details"}
                     onClose={() => setModalStep(null)}
                     onSubmitted={onUpdated}
                     onDeleted={onDeleted}

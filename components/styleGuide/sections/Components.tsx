@@ -129,10 +129,9 @@ const SPECIMEN_ROWS = [
 ];
 
 const STEPS = [
-    { id: 1, label: "Basics" },
-    { id: 2, label: "Schedule" },
-    { id: 3, label: "Team" },
-    { id: 4, label: "Review" },
+    { id: 1, label: "Details" },
+    { id: 2, label: "When" },
+    { id: 3, label: "Who" },
 ];
 
 const Item = ({
@@ -318,7 +317,7 @@ const Components = () => {
 
             <Block
                 title="Floating labels"
-                description="Passing `label` to Input or Textarea replaces the caption-above-the-field pattern: the label rests where the value will appear, then rises and shrinks on focus, or whenever the field holds a value. The placeholder demotes to an example that only fades in once focused, so a field shows one string at a time. Click into these to see it — the second is pre-filled, so its label starts floated. Padding goes to pt-6 pb-2 to make room; a field given no label has nothing to raise and stays exactly as the row above, which is what leaves the search box and DateTimePicker's hh:mm boxes untouched."
+                description="Passing `label` to Input or Textarea replaces the caption-above-the-field pattern: the label rests where the value will appear, then rises and shrinks on focus, or whenever the field holds a value. The placeholder demotes to an example that only fades in once focused, so a field shows one string at a time. Click into these to see it — the second is pre-filled, so its label starts floated. Padding goes to pt-6 pb-2 to make room; a field given no label has nothing to raise and stays exactly as the row above, which is what leaves the search box untouched."
             >
                 <div className="flex max-w-md flex-col gap-5">
                     <Input label="Title" placeholder="e.g. Maths tutoring" />
@@ -339,7 +338,7 @@ const Components = () => {
 
             <Block
                 title="Calendar"
-                description="shadcn's calendar (react-day-picker), restyled onto the tokens: type scale instead of text-sm/text-xs, radius-tag cells, a transparent root so it sits on whatever surface hosts it, and the selected day on bg-primary — the same white pill as the primary button. Weeks start Monday and weekday headers are two letters, app-wide. Arrow keys move between days, PageUp/PageDown between months. Pair it with two Selects for time, as DateTimePicker does; shadcn ships no date-time picker."
+                description="shadcn's calendar (react-day-picker), restyled onto the tokens: type scale instead of text-sm/text-xs, radius-tag cells, a transparent root so it sits on whatever surface hosts it, and the selected day on bg-primary — the same white pill as the primary button. Weeks start Monday and weekday headers are two letters, app-wide. Arrow keys move between days, PageUp/PageDown between months. The workspace modal's When step opens it in a Popover from a “Pick a date” chip and pairs it with two Selects for time; shadcn ships no date-time picker."
             >
                 <Calendar mode="single" defaultMonth={new Date()} />
             </Block>
@@ -758,14 +757,29 @@ const Components = () => {
 
             <Block
                 title="Stepper"
-                description="Not a shadcn primitive — the registry has no stepper — but it lives in components/ui because it is the same kind of shared, restyle-in-one-place component. Used by the workspace modal and the contact flow; canJumpTo gates which steps are reachable."
+                description="Not a shadcn primitive — the registry has no stepper — but it lives in components/ui because it is the same kind of shared, restyle-in-one-place component. One style at every width: a “Step n of N · Label” caption over a progress bar filled bg-cta, the colour of the Next button. Steps are not clickable; the dialog's Back and Next move between them, with Back as outline and Next / the final action as cta. Used by the workspace modal and the contact flow."
             >
-                <Stepper
-                    steps={STEPS}
-                    current={step}
-                    onStepChange={setStep}
-                    className="max-w-xl"
-                />
+                <div className="flex max-w-xl flex-col gap-4">
+                    <Stepper steps={STEPS} current={step} />
+                    <div className="flex items-center justify-between">
+                        <Button
+                            variant="outline"
+                            disabled={step === 1}
+                            onClick={() => setStep((s) => Math.max(1, s - 1))}
+                        >
+                            Back
+                        </Button>
+                        <Button
+                            variant="cta"
+                            disabled={step === STEPS.length}
+                            onClick={() =>
+                                setStep((s) => Math.min(STEPS.length, s + 1))
+                            }
+                        >
+                            Next
+                        </Button>
+                    </div>
+                </div>
             </Block>
         </Section>
     );

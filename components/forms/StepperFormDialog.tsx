@@ -87,14 +87,6 @@ const StepperFormDialog = ({ spec, onClose }: StepperFormDialogProps) => {
     const canAdvance = isStepValid(step);
     const allValid = spec.steps.every((_, i) => isStepValid(i + 1));
 
-    const canJumpTo = (target: number) => {
-        if (target <= step) return true;
-        for (let s = 1; s < target; s++) {
-            if (!isStepValid(s)) return false;
-        }
-        return true;
-    };
-
     const handleSubmit = async () => {
         if (isSubmitting || !allValid) return;
         setIsSubmitting(true);
@@ -260,26 +252,26 @@ const StepperFormDialog = ({ spec, onClose }: StepperFormDialogProps) => {
                     </DialogClose>
                 </div>
 
-                <Stepper
-                    steps={steps}
-                    current={step}
-                    onStepChange={setStep}
-                    canJumpTo={canJumpTo}
-                />
+                <Stepper steps={steps} current={step} />
 
                 <div className="flex-1 min-h-0 overflow-y-auto -m-1 p-1">
                     {renderBody()}
                 </div>
 
                 <div className="flex items-center justify-between">
-                    <Button
-                        onClick={() => setStep((s) => Math.max(1, s - 1))}
-                        disabled={isFirstStep}
-                    >
-                        Back
-                    </Button>
+                    {isFirstStep ? (
+                        <span />
+                    ) : (
+                        <Button
+                            variant="outline"
+                            onClick={() => setStep((s) => Math.max(1, s - 1))}
+                        >
+                            Back
+                        </Button>
+                    )}
                     {isFinalStep ? (
                         <Button
+                            variant="cta"
                             onClick={handleSubmit}
                             disabled={isSubmitting || !allValid}
                         >
@@ -287,6 +279,7 @@ const StepperFormDialog = ({ spec, onClose }: StepperFormDialogProps) => {
                         </Button>
                     ) : (
                         <Button
+                            variant="cta"
                             onClick={() =>
                                 setStep((s) => Math.min(reviewStep, s + 1))
                             }

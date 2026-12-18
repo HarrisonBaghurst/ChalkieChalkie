@@ -1,7 +1,11 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { fieldClasses, floatingLabelClasses } from "@/components/ui/input"
+import {
+  fieldClasses,
+  floatingLabelClasses,
+  type InputVariant,
+} from "@/components/ui/input"
 
 /*  Mirrors `Input` exactly — same class string with `resize-none` appended,
     baked in here rather than repeated at every call site, and the same
@@ -16,10 +20,14 @@ import { fieldClasses, floatingLabelClasses } from "@/components/ui/input"
 function Textarea({
   className,
   label,
+  variant = "default",
   id,
   placeholder,
   ...props
-}: React.ComponentProps<"textarea"> & { label?: string }) {
+}: React.ComponentProps<"textarea"> & {
+  label?: string
+  variant?: InputVariant
+}) {
   const generatedId = React.useId()
   const textareaId = id ?? generatedId
 
@@ -28,7 +36,7 @@ function Textarea({
       id={label ? textareaId : id}
       data-slot="textarea"
       placeholder={label ? placeholder || " " : placeholder}
-      className={cn(fieldClasses(!!label), "flex resize-none", className)}
+      className={cn(fieldClasses(!!label, variant), "flex resize-none", className)}
       {...props}
     />
   )

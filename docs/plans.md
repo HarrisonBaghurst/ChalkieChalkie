@@ -47,7 +47,7 @@ PlanEntitlements = {
 | `maxLinkedStudents`      | `app/api/links/redeem/route.ts`, `links/[linkId]` PATCH          | 403 `{ reason: "linked-students" }`              |
 | `retentionMs` / `leadMs` | `scheduleWindow`, at create and PATCH, and `reconcilePlanChange` | —                                                |
 | any granting plan        | `app/api/realtime-auth/route.ts`                                 | 403 `{ reason: "host-no-plan" }`                 |
-| `MAX_SCHEDULE_AHEAD_MS`  | `validateWorkspaceBody`, and the `ScheduleStep` picker cap       | 400 `{ reason: "horizon" }`                      |
+| `MAX_SCHEDULE_AHEAD_MS`  | `validateWorkspaceBody`, and the `WhenStep` picker cap       | 400 `{ reason: "horizon" }`                      |
 | live member count        | `realtime/src/BoardRoom.ts`                                      | close code 4004                                  |
 
 - **`leadMs` sets how early a host _may_ open a workspace, and nothing else.** It used to drive the start-time lock as well, which made a longer lead read as a downgrade — three days of frozen start time on Professional against one hour on Basic. The lock now hangs off `opened_at`; see [docs/access-control.md](access-control.md). Keep any future window variable on the access side of that line.
@@ -119,7 +119,7 @@ Entitlements are resolved server-side by `resolveEntitlementsState` in `lib/serv
 
 `EntitlementsState` carries three things: `entitlements`, `usage` (the `workspaces_created` counter for the current period) and `linkedStudents` (the active `tutor_links` count, resolved by `countActiveStudentLinks` and only when entitlements exist). Settings' Usage card and the dashboard hero's plan warning consume the latter two — see [docs/dashboard.md](dashboard.md) for when each renders and why neither counts `friends.length`.
 
-The numbers do reach the browser — the picker renders `2 / 2` and `ScheduleStep` needs `leadMs` for its opens-immediately notice. **That is display, not authority**: editing them in devtools achieves nothing, because create, PATCH and redeem all re-check. What must never reach the client is the _table_ of all three tiers.
+The numbers do reach the browser — the picker renders `2 / 2` and `WhenStep` needs `leadMs` for its opens-immediately notice. **That is display, not authority**: editing them in devtools achieves nothing, because create, PATCH and redeem all re-check. What must never reach the client is the _table_ of all three tiers.
 
 `ENVIRONMENT=testing` renders the dashboard from `data/testWorkspaces.json` against a fixed `TEST_LIMITS`, not a plan lookup — the test path has no real user to resolve.
 

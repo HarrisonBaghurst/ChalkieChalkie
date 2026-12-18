@@ -88,7 +88,7 @@ const Colour = () => (
 
         <Block
             title="Brand"
-            description="One flat accent. It marks the product's own surfaces — the sign-in card, the Stepper's progress fill, the plan badge and the arriving-action ring. It is never used to distinguish one person from another; that is what the identity palette below is for."
+            description="One flat accent. It marks the product's own surfaces — the sign-in card, the plan badge and the arriving-action ring. It is never used to distinguish one person from another; that is what the identity palette below is for."
         >
             <div className="flex flex-col gap-6">
                 <Swatch
@@ -101,7 +101,7 @@ const Colour = () => (
                 />
                 <Swatch
                     token="--cta"
-                    usage="bg-cta. Fill of the hero's call-to-action button (Button variant cta), kept separate from the navbar's primary pill."
+                    usage="bg-cta. Fill of the call-to-action button (Button variant cta), kept separate from the navbar's primary pill, and of the Stepper's progress bar, so progress reads in the same colour as the Next button that advances it."
                 />
                 <Swatch
                     token="--cta-foreground"

@@ -178,11 +178,7 @@ const DashboardHero = ({
             />
             <div
                 aria-hidden
-                className="absolute inset-0 -z-10 bg-linear-to-r from-brand via-brand/50 to-transparent mix-blend-multiply"
-            />
-            <div
-                aria-hidden
-                className="absolute inset-0 -z-10 bg-linear-to-r from-[color-mix(in_oklab,var(--brand)_25%,var(--background))]/70 via-[color-mix(in_oklab,var(--brand)_25%,var(--background))]/30 via-35% to-transparent to-60%"
+                className="absolute inset-0 -z-10 bg-linear-to-r from-background/85 via-background/45 to-transparent"
             />
 
             <div className="flex flex-1 flex-col gap-6 p-6 md:p-8">
