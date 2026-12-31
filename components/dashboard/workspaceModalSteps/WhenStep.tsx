@@ -12,6 +12,7 @@ import PickerField, {
 
 type WhenStepProps = {
     value: Date | null;
+    initialDay?: Date;
     onChange: (value: Date | null) => void;
     limits: WorkspaceLimits | null;
 };
@@ -97,13 +98,17 @@ const TimeColumn = ({
     );
 };
 
-const WhenStep = ({ value, onChange, limits }: WhenStepProps) => {
+const WhenStep = ({ value, initialDay, onChange, limits }: WhenStepProps) => {
     const usualTimes = useUsualTimes();
     const today = useMemo(() => startOfDay(new Date()), []);
     const horizon = useMemo(() => scheduleHorizon(), []);
 
     const [day, setDay] = useState<Date | undefined>(
-        value ? startOfDay(value) : undefined,
+        value
+            ? startOfDay(value)
+            : initialDay
+              ? startOfDay(initialDay)
+              : undefined,
     );
     const [hour, setHour] = useState<string | null>(
         value ? pad(value.getHours()) : null,

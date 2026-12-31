@@ -147,6 +147,15 @@ const Surfaces = () => (
                         part of the board.
                     </Caption>
                 </div>
+                <div className="flex flex-col gap-2">
+                    <div className="hatched radius-surface h-24 w-full bg-card-background" />
+                    <Code>.hatched</Code>
+                    <Caption>
+                        1px diagonal stripes in --paper-line every 8px. Marks
+                        the other month's days on the dashboard calendar; layer
+                        it over a background colour.
+                    </Caption>
+                </div>
             </Grid>
         </Block>
 

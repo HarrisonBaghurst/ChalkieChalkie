@@ -24,7 +24,8 @@ components/
   ConnectionNotice        ← held-open toast while the socket is down; strokes
                             keep committing locally behind it
   dashboard/
-    DashboardClient.tsx   ← data fetching, filter state, role gating
+    DashboardClient.tsx   ← /dashboard; data via useDashboardWorkspaces, filters via
+                            useDashboardFilters (both shared with calendar/), role gating
       └─ DashboardShell   ← Sidebar (md+) / Navbar + TabBar swap, and the content column
            ├─ Sidebar.tsx      ← navigation only: wordmark, Navigation, Account pinned to the
            │                     foot, and the edge collapse button
@@ -47,7 +48,14 @@ components/
            │                     clear, DensityMenu), rendered twice — once for
            │                     the mobile list, once as DataTable's toolbar
            ├─ WorkspaceLists   ← upcoming/past tabs
-           │    └─ WorkspaceTable + WorkspaceTableRow (+ RowActionsMenu, HoldMenuItem, WorkspaceSheet)
+           │    └─ WorkspaceTable + WorkspaceTableRow (+ RowActionsMenu, HoldMenuItem); the
+           │       sheet and its dialogs come from hooks/useWorkspaceDetails
+           ├─ ClearFiltersButton ← the Clear filters pill, shared by WorkspaceControls and
+           │                     CalendarControls; ToolbarReveal is its grow-in animation
+           ├─ SearchField.tsx  ← the toolbar search: icon, width sized from its placeholder
+           ├─ calendar/        ← app/dashboard/calendar: CalendarClient, CalendarControls,
+           │                     CalendarGrid, CalendarDay (one cell, scroll cue),
+           │                     CalendarLesson (one chip, opens useWorkspaceDetails)
            ├─ DataTable.tsx    ← the one table shell (see Data Table below), with
            │                     DataTableRow; used by both tables and both skeletons
            ├─ WorkspaceModal   ← create/edit, steps in workspaceModalSteps/ (Details, When,

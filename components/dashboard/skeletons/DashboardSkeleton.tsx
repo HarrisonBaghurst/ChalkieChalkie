@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { Rows3Icon, SlidersHorizontalIcon } from "lucide-react";
 import Skeleton from "@/components/ui/Skeleton";
-import { fieldClasses } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 import { WORKSPACE_TABLE_COLUMNS } from "@/lib/dashboardTableColumns";
 import DataTable from "../DataTable";
+import SearchField from "../SearchField";
 import WorkspaceTableRowSkeleton from "./WorkspaceTableRowSkeleton";
 import { MobileListSkeleton } from "./MobileRowSkeleton";
 
@@ -31,13 +30,13 @@ const ControlsSkeleton = () => {
                 ))}
             </div>
             <div className="flex flex-col gap-3 md:flex-row md:items-center">
-                <div
-                    className={cn(
-                        fieldClasses(false, "control"),
-                        "pointer-events-none text-foreground-third md:w-56",
-                    )}
-                >
-                    Search sessions...
+                <div aria-hidden className="pointer-events-none w-full md:w-fit">
+                    <SearchField
+                        value=""
+                        onChange={() => {}}
+                        placeholder="Search sessions..."
+                        className="w-full md:w-fit"
+                    />
                 </div>
                 <div className="control-surface flex w-full items-center justify-between gap-2 py-2 px-3 text-small text-foreground-second md:hidden">
                     <span className="flex items-center gap-2">

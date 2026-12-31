@@ -389,6 +389,14 @@
         background-size: 60px 60px;
     }
 
+    .hatched {
+        background-image: repeating-linear-gradient(
+            135deg,
+            var(--paper-line) 0 1px,
+            transparent 1px 8px
+        );
+    }
+
     .card-style {
         background-color: #0d0d0a;
         border-radius: calc(var(--radius) * 0.8);

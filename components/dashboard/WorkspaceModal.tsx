@@ -25,7 +25,7 @@ import Stepper from "@/components/ui/Stepper";
 import { XIcon } from "lucide-react";
 
 export type WorkspaceModalMode =
-    | { kind: "create" }
+    | { kind: "create"; day?: Date }
     | {
           kind: "edit";
           workspace: Workspace;
@@ -261,6 +261,9 @@ const WorkspaceModalContent = ({
                     {step === "when" && (
                         <WhenStep
                             value={form.startTime}
+                            initialDay={
+                                mode.kind === "create" ? mode.day : undefined
+                            }
                             limits={entitlements}
                             onChange={(startTime) =>
                                 setForm((p) => ({ ...p, startTime }))

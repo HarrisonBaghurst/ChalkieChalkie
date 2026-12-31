@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import {
+    CalendarDays,
     ChevronDown,
     GraduationCap,
     Library,
@@ -144,6 +145,17 @@ const Sidebar = ({ role: serverRole }: SidebarProps) => {
             link: "/dashboard/connections",
             active: pathname === "/dashboard/connections",
         },
+        ...(role === "admin"
+            ? []
+            : [
+                  {
+                      text: "Calendar",
+                      icon: CalendarDays,
+                      status: roleKnown,
+                      link: "/dashboard/calendar",
+                      active: pathname === "/dashboard/calendar",
+                  },
+              ]),
     ];
 
     const account: SidebarItem[] = [

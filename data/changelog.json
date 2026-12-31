@@ -1,8 +1,43 @@
 {
     "title": "Changelog",
-    "currentVersion": "0.3.2",
+    "currentVersion": "0.4.0",
     "intro": "What have we been up to recently? Find out exactly whats changed in in each version below starting from the most recent changes.",
     "entries": [
+        {
+            "version": "0.4.0",
+            "date": "31 December 2026",
+            "overview": "There is a new Calendar page showing your lessons a month at a time, past and upcoming.",
+            "changes": [
+                {
+                    "tag": "Added",
+                    "text": "Calendar is now in the sidebar, after Students or Tutors. It shows a month at a time, Monday to Sunday, with each lesson's student, title and start time on the day it falls. It works on a tablet or computer; on a phone the page asks you to open it on a computer."
+                },
+                {
+                    "tag": "Added",
+                    "text": "Clicking a lesson on the calendar opens the same details panel as clicking a row in the table, so you can join, edit, add feedback or report a concern from there."
+                },
+                {
+                    "tag": "Added",
+                    "text": "Tutors can click an empty part of any day from today onwards to create a workspace with that day already picked. Create workspace is also in the bar above the calendar."
+                },
+                {
+                    "tag": "Added",
+                    "text": "Use the arrows to move between months, and Today, which appears once you have moved away, to come back to this one. Lessons that have already happened are dimmed, days from the months either side are shaded, and today is outlined."
+                },
+                {
+                    "tag": "Added",
+                    "text": "A day with more lessons than fit scrolls on its own, with a shaded edge and an arrow at the bottom while there is more to see."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "Search and Members are shared between the dashboard and the calendar, and stay set until you close the tab."
+                },
+                {
+                    "tag": "Changed",
+                    "text": "The search box above the table now has a search icon and is sized to fit its text."
+                }
+            ]
+        },
         {
             "version": "0.3.2",
             "date": "19 December 2026",

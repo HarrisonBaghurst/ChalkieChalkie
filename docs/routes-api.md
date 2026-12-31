@@ -6,6 +6,7 @@
 - `app/(home)/pricing/` — The three tiers, a comparison table, and the button that starts checkout. Public, but reads `auth()` so a signed-in tutor's tier is highlighted; see [docs/plans.md](plans.md)
 - `app/(legal)/` — `privacy-policy`, `terms-of-service`, `cookie-policy`; content authored as JSON in `data/policies/` and rendered by `components/policy/PolicyDocument.tsx`. `changelog` also lives here despite not being a legal page: it wants exactly this layout's `Navbar` + `Footer` chrome, and a route group affects nothing but which layout wraps the page (see Changelog below)
 - `app/dashboard/` — Authenticated dashboard: upcoming/past lessons, filters, workspace create/edit modal (`components/dashboard/`)
+- `app/dashboard/calendar/` — Month calendar of every scheduled lesson, desktop only; admins are redirected to `/dashboard`. See [docs/dashboard.md](dashboard.md)
 - `app/dashboard/connections/` — Tutor↔student linking: "Your Students" (tutor) / "Your Tutors" (student), invite-code exchange in a Dialog (`components/dashboard/connections/`)
 - `app/dashboard/settings/` — Plan, Billing and Danger zone for the signed-in user (`components/dashboard/settings/`); admins get an empty state. See [docs/dashboard.md](dashboard.md)
 - `app/board/[boardId]/` — The whiteboard canvas page; wraps `<Workspace>` in the realtime `<Room>` provider (`Room.tsx`)

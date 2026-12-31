@@ -1,15 +1,14 @@
 "use client";
 
 import { ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Filters from "./Filters";
 import DensityMenu from "./DensityMenu";
 import FixedDigits from "./FixedDigits";
+import ClearFiltersButton from "./ClearFiltersButton";
+import SearchField from "./SearchField";
 import FiltersSheet from "./mobile/FiltersSheet";
 import { TOOLBAR_CONTROL_HEIGHT } from "./toolbarControl";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { userInfo } from "@/types/userTypes";
 import { DashboardFilterState } from "@/lib/dashboardFilters";
 import { cn } from "@/lib/utils";
@@ -50,8 +49,6 @@ const WorkspaceControls = ({
     onClearFilters,
     action,
 }: WorkspaceControlsProps) => {
-    const reduceMotion = useReducedMotion();
-
     return (
         <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center">
@@ -93,13 +90,11 @@ const WorkspaceControls = ({
                         ))}
                     </TabsList>
                 </Tabs>
-                <Input
-                    type="text"
-                    variant="control"
+                <SearchField
                     value={filters.search}
-                    onChange={(e) => onChangeSearch(e.target.value)}
+                    onChange={onChangeSearch}
                     placeholder="Search sessions..."
-                    className={cn("w-full md:w-56", TOOLBAR_CONTROL_HEIGHT)}
+                    className="w-full md:w-fit"
                 />
                 <div className="md:hidden">
                     <FiltersSheet
@@ -116,52 +111,10 @@ const WorkspaceControls = ({
                         selectedIds={filters.collaboratorIds}
                         onChange={onChangeCollaboratorIds}
                     />
-                    <AnimatePresence initial={false}>
-                        {hasActiveFilters && (
-                            <motion.div
-                                key="clear-filters"
-                                initial={{
-                                    width: 0,
-                                    opacity: 0,
-                                    marginLeft: "-0.75rem",
-                                    overflow: "hidden",
-                                }}
-                                animate={{
-                                    width: "auto",
-                                    opacity: 1,
-                                    marginLeft: 0,
-                                    transitionEnd: { overflow: "visible" },
-                                }}
-                                exit={{
-                                    width: 0,
-                                    opacity: 0,
-                                    marginLeft: "-0.75rem",
-                                    overflow: "hidden",
-                                }}
-                                transition={
-                                    reduceMotion
-                                        ? { duration: 0 }
-                                        : {
-                                              type: "tween",
-                                              duration: 0.2,
-                                              ease: "easeOut",
-                                          }
-                                }
-                                className="shrink-0"
-                            >
-                                <Button
-                                    variant="outline"
-                                    onClick={onClearFilters}
-                                    className={cn(
-                                        "px-5 py-2 text-small",
-                                        TOOLBAR_CONTROL_HEIGHT,
-                                    )}
-                                >
-                                    Clear filters
-                                </Button>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
+                    <ClearFiltersButton
+                        visible={hasActiveFilters}
+                        onClear={onClearFilters}
+                    />
                 </div>
             </div>
             <div className="hidden md:flex md:items-center md:gap-3">
